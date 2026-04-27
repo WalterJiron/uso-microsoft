@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Curso Completo de PowerPoint: Diseño de Presentaciones Profesionales | Alfabetización Digital</title>
+    <meta name="description"
+        content="Curso interactivo y completo para dominar PowerPoint. Aprende a crear presentaciones impactantes con diseño profesional, animaciones, exportación y mejores prácticas.">
+    <script src="https://cdn.tailwindcss.com">
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js">
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Merriweather:wght@400;700;900&family=JetBrains+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary: #c2410c;
+            --primary-light: #ea580c;
+            --primary-dark: #9a3412;
+            --accent: #f59e0b;
+            --surface: #fffbf5;
+            --surface-card: #ffffff;
+            --text: #292524;
+            --text-muted: #78716c;
+            --border: #e7e5e4;
+            --radius: 0.75rem;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.06), 0 2px 4px -1px rgba(0, 0, 0, 0.04);
+            --shadow-lg: 0 10px 25px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -2px rgba(0, 0, 0, 0.04);
+            --transition: 200ms cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 70px;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background: #faf7f2;
+            color: var(--text);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-family: 'Merriweather', 'Georgia', serif;
+            letter-spacing: -0.015em;
+            color: #292524;
+        }
+
+        .font-mono,
+        code,
+        kbd {
+            font-family: 'JetBrains Mono', 'Consolas', monospace;
+        }
+
+        /* Reading Progress */
+        #reading-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #c2410c, #f59e0b, #c2410c);
+            background-size: 200% 100%;
+            animation: shimmer 2s ease-in-out infinite;
+            z-index: 1000;
+            width: 0%;
+            transition: width 80ms linear;
+            border-radius: 0 2px 2px 0;
+        }
+
+        @keyframes shimmer {
+
+            0%,
+            100% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+
+        /* Sidebar */
+        #sidebar {
+            scrollbar-width: thin;
+            scrollbar-color: #d6d3d1 transparent;
+            transition: transform var(--transition), opacity var(--transition);
+        }
+
+        #sidebar::-webkit-scrollbar {
+            width: 5px;
+        }
+
+        #sidebar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        #sidebar::-webkit-scrollbar-thumb {
+            background: #d6d3d1;
+            border-radius: 10px;
+        }
+
+        .nav-link {
+            transition: all var(--transition);
+            border-left: 3px solid transparent;
+            border-radius: 0 6px 6px 0;
+            margin: 2px 6px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-link:hover {
+            background: linear-gradient(90deg, #fef3c7 0%, transparent 100%);
+            border-left-color: #fbbf24;
+            transform: translateX(2px);
+        }
+
+        .nav-link.nav-active {
+            background: linear-gradient(90deg, #ffedd5 0%, #fff7ed 70%, transparent 100%);
+            border-left-color: #c2410c;
+            color: #7c2d12;
+            font-weight: 600;
+            box-shadow: inset 0 0 0 1px rgba(194, 65, 12, 0.08);
+        }
+
+        .nav-link.nav-active::after {
+            content: '';
+            position: absolute;
+            right: 8px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 6px;
+            height: 6px;
+            background: #c2410c;
+            border-radius: 50%;
+        }
+
+        .card {
+            background: var(--surface-card);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            transition: all var(--transition);
+        }
+
+        .card:hover {
+            box-shadow: var(--shadow-lg);
+        }
+
+        .content-section {
+            animation: fadeSlideIn 0.35s ease-out;
+        }
+
+        @keyframes fadeSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .mock-ppt-window {
+            border: 1px solid #d6d3d1;
+            border-radius: 8px;
+            overflow: hidden;
+            background: white;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .mock-ribbon {
+            background: #fafaf9;
+            border-bottom: 1px solid #e7e5e4;
+            padding: 6px 10px;
+            display: flex;
+            gap: 8px;
+            font-size: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .mock-ribbon-tab {
+            padding: 5px 10px;
+            border-radius: 5px;
+            background: #f5f5f4;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.2s;
+            border: 1px solid transparent;
+        }
+
+        .mock-ribbon-tab.active {
+            background: white;
+            border: 1px solid #d6d3d1;
+            border-bottom-color: white;
+            border-radius: 5px 5px 0 0;
+            margin-bottom: -7px;
+            padding-bottom: 7px;
+            z-index: 5;
+            font-weight: 700;
+            color: #c2410c;
+        }
+
+        .mock-workspace {
+            display: flex;
+            height: 220px;
+        }
+
+        .mock-slide-area {
+            flex-grow: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #e7e5e4;
+            padding: 20px;
+        }
+
+        .mock-slide {
+            width: 85%;
+            height: 85%;
+            background: white;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            display: flex;
+            flex-direction: column;
+            padding: 15px;
+            gap: 12px;
+            border-radius: 2px;
+        }
+
+        .demo-box {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #f59e0b, #c2410c);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+            box-shadow: 0 4px 12px rgba(194, 65, 12, 0.3);
+        }
+
+        .anim-fade {
+            animation: doFade 0.8s ease-out forwards;
+        }
+
+        .anim-slide {
+            animation: doSlide 0.8s ease-out forwards;
+        }
+
+        .anim-bounce {
+            animation: doBounce 0.8s ease-out forwards;
+        }
+
+        @keyframes doFade {
+            0% {
+                opacity: 0;
+            }
+
+            100% {
+                opacity: 1;
+            }
+        }
+
+        @keyframes doSlide {
+            0% {
+                transform: translateX(-60px);
+                opacity: 0;
+            }
+
+            100% {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes doBounce {
+
+            0%,
+            20%,
+            50%,
+            80%,
+            100% {
+                transform: translateY(0);
+            }
+
+            40% {
+                transform: translateY(-30px);
+            }
+
+            60% {
+                transform: translateY(-15px);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .mock-workspace {
+                height: 160px;
+            }
+
+            .content-section {
+                padding: 0 0.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body class="flex flex-col h-screen overflow-hidden">
+    <div id="reading-progress"></div>
+    <a href="#main-content"
+        class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[2000] focus:bg-white focus:text-orange-800 focus:px-4 focus:py-2 focus:rounded focus:shadow-lg focus:font-bold">Saltar
+        al contenido principal</a>
+
+    <!-- Header -->
+    <header
+        class="bg-white border-b border-stone-200 px-4 sm:px-6 py-3 flex justify-between items-center z-20 shadow-sm shrink-0">
+        <div class="flex items-center gap-2 sm:gap-3">
+            <span class="text-2xl sm:text-3xl font-bold text-orange-700">📽️</span>
+            <h1 class="text-lg sm:text-xl font-bold text-stone-800 hidden sm:block">Dominando PowerPoint</h1>
+            <span class="text-xs text-stone-400 hidden md:inline">| Curso Interactivo Completo</span>
+        </div>
+        <div class="flex items-center gap-3">
+            <span class="text-sm text-stone-500 font-medium">Progreso: <span id="header-progress-text"
+                    class="font-bold text-orange-700">0%</span></span>
+            <div class="w-28 sm:w-36 h-2.5 bg-stone-200 rounded-full overflow-hidden">
+                <div id="header-progress-bar"
+                    class="h-full bg-gradient-to-r from-orange-600 to-amber-500 transition-all duration-500 rounded-full"
+                    style="width: 0%"></div>
+            </div>
+        </div>
+    </header>
+
+    <div class="flex flex-1 overflow-hidden">
+        <!-- Sidebar -->
+        <nav id="sidebar"
+            class="w-64 bg-white border-r border-stone-200 flex flex-col shrink-0 overflow-y-auto hidden md:flex">
+            <div class="p-4 text-xs font-bold text-stone-400 uppercase tracking-wider">Módulos del Curso</div>
+            <ul id="nav-menu" class="flex flex-col text-sm font-medium text-stone-600 flex-1"></ul>
+            <div class="p-4 border-t text-xs text-stone-400 text-center">Diseñado para la alfabetización digital.</div>
+        </nav>
+
+        <!-- Mobile sidebar toggle -->
+        <button id="mobile-menu-btn"
+            class="md:hidden fixed bottom-4 right-4 z-50 bg-orange-700 text-white w-12 h-12 rounded-full shadow-lg flex items-center justify-center text-xl"
+            aria-label="Menú">☰</button>
+
+        <!-- Main Content -->
+        <main id="main-content" class="flex-1 overflow-y-auto bg-stone-50 p-4 sm:p-8 relative scroll-smooth">
+            <div class="max-w-4xl mx-auto">
+
+                <!-- Dashboard -->
+                <section id="mod-0" class="content-section active">
+                    <div class="card p-6 sm:p-8 mb-8">
+                        <h2 class="text-2xl sm:text-3xl font-bold text-stone-800 mb-3">🎯 Bienvenido al Curso de
+                            PowerPoint</h2>
+                        <p class="text-stone-600 text-base sm:text-lg mb-6">Microsoft PowerPoint es el estándar global
+                            para la creación de presentaciones. Este curso interactivo te llevará desde los fundamentos
+                            hasta técnicas avanzadas, combinando teoría del diseño visual con práctica real.</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                            <div>
+                                <h3 class="text-xl font-semibold mb-4 text-stone-700">Tu Progreso Actual</h3>
+                                <div class="relative w-full max-w-[260px] mx-auto h-[260px]">
+                                    <canvas id="progressChart" aria-label="Gráfico de progreso del curso"></canvas>
+                                </div>
+                            </div>
+                            <div class="space-y-4">
+                                <div class="p-4 bg-amber-50 border border-amber-200 rounded-xl">
+                                    <h4 class="font-bold text-amber-800 flex items-center gap-2"><span>💡</span>
+                                        Metodología</h4>
+                                    <p class="text-sm text-amber-700 mt-1">Cada módulo incluye teoría, ejemplos
+                                        interactivos y un botón para marcarlo como completado. Avanza a tu ritmo.</p>
+                                </div>
+                                <div class="p-4 bg-stone-50 border border-stone-200 rounded-xl">
+                                    <h4 class="font-bold text-stone-800">📋 Contenido del curso</h4>
+                                    <ul class="text-sm text-stone-600 mt-1 space-y-1">
+                                        <li>• Fundamentos e interfaz</li>
+                                        <li>• Diseño y formato profesional</li>
+                                        <li>• Animaciones y transiciones</li>
+                                        <li>• Exportación y presentación en vivo</li>
+                                    </ul>
+                                </div>
+                                <button onclick="navigateTo('mod-1')"
+                                    class="w-full bg-orange-700 hover:bg-orange-800 text-white font-bold py-3 px-6 rounded-xl transition-colors shadow flex items-center justify-center gap-2">
+                                    Comenzar Módulo 1 <span>→</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Módulo 1: Introducción (Extendido) -->
+                <section id="mod-1" class="content-section hidden">
+                    <div class="mb-6"><span class="text-orange-600 font-bold text-xs tracking-widest uppercase">Módulo
+                            1</span>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-stone-800 mt-1 mb-2">Introducción a PowerPoint
+                        </h2>
+                        <p class="text-stone-600">Comprende el propósito y el potencial de la herramienta.</p>
+                    </div>
+                    <div class="card p-6 space-y-5 text-stone-700 leading-relaxed">
+                        <div>
+                            <h3 class="text-xl font-bold text-stone-800 mb-2">¿Qué es PowerPoint?</h3>
+                            <p>Es una aplicación de <strong>presentaciones multimedia</strong> que permite combinar
+                                texto, imágenes, gráficos, audio, video y animaciones en diapositivas secuenciales. Su
+                                objetivo es <strong>apoyar la comunicación oral</strong>, no reemplazarla.</p>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="p-4 bg-blue-50 rounded-lg border border-blue-100">
+                                <h4 class="font-bold text-blue-800">🎓 Uso Académico</h4>
+                                <p class="text-sm text-blue-700 mt-1">Defensas de tesis, seminarios, clases magistrales,
+                                    presentación de proyectos de investigación.</p>
+                            </div>
+                            <div class="p-4 bg-emerald-50 rounded-lg border border-emerald-100">
+                                <h4 class="font-bold text-emerald-800">💼 Uso Profesional</h4>
+                                <p class="text-sm text-emerald-700 mt-1">Propuestas comerciales, reportes ejecutivos,
+                                    capacitaciones, lanzamientos de producto.</p>
+                            </div>
+                        </div>
+                        <blockquote class="border-l-4 border-orange-500 pl-4 italic text-stone-500">"El software es solo
+                            una herramienta. La verdadera presentación la haces tú." — Principio de diseño
+                            comunicacional.</blockquote>
+                    </div>
+                    <div class="mt-6 flex justify-end">
+                        <button
+                            class="mark-complete-btn bg-orange-600 hover:bg-orange-700 text-white font-bold py-2.5 px-6 rounded-xl shadow transition"
+                            data-mod="1">✅ Marcar como Completado</button>
+                    </div>
+                </section>
+
+                <!-- Módulo 2: Primeros pasos (Extendido) -->
+                <section id="mod-2" class="content-section hidden">
+                    <div class="mb-6"><span class="text-orange-600 font-bold text-xs tracking-widest uppercase">Módulo
+                            2</span>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-stone-800 mt-1 mb-2">Primeros Pasos e Interfaz
+                        </h2>
+                        <p class="text-stone-600">Domina el entorno de trabajo antes de crear.</p>
+                    </div>
+                    <div class="card p-4 sm:p-6">
+                        <p class="mb-4 text-stone-700">Explora la interfaz simulada. Haz clic en las pestañas para ver
+                            las herramientas.</p>
+                        <div class="mock-ppt-window mb-6">
+                            <div class="bg-orange-700 text-white text-xs py-1.5 px-3 flex justify-between items-center">
+                                <span>📄 Presentación1 - PowerPoint</span><span>— □ ✕</span>
+                            </div>
+                            <div class="mock-ribbon">
+                                <div class="mock-ribbon-tab active" onclick="changeMockTab('inicio',this)">Inicio</div>
+                                <div class="mock-ribbon-tab" onclick="changeMockTab('insertar',this)">Insertar</div>
+                                <div class="mock-ribbon-tab" onclick="changeMockTab('diseno',this)">Diseño</div>
+                                <div class="mock-ribbon-tab" onclick="changeMockTab('transiciones',this)">Transiciones
+                                </div>
+                            </div>
+                            <div id="mock-tools-inicio"
+                                class="bg-white p-2 border-b flex gap-4 text-xs items-center h-12 flex-wrap">
+                                <span class="font-bold px-2">📋 Pegar</span><span class="font-bold px-2 border-r">➕
+                                    Nueva diapositiva</span><span class="px-2">𝐍 𝐊 𝐒 Fuente</span>
+                            </div>
+                            <div id="mock-tools-insertar"
+                                class="bg-white p-2 border-b gap-4 text-xs items-center h-12 hidden flex-wrap">
+                                <span class="px-2">🖼️ Imágenes</span><span class="px-2 border-r">🔷 Formas</span><span
+                                    class="px-2">📊 Gráfico</span>
+                            </div>
+                            <div id="mock-tools-diseno"
+                                class="bg-white p-2 border-b gap-4 text-xs items-center h-12 hidden flex-wrap">
+                                <span class="px-2 flex gap-1 items-center"><span
+                                        class="w-6 h-4 bg-slate-700 inline-block"></span><span
+                                        class="w-6 h-4 bg-blue-600 inline-block"></span> Temas</span>
+                            </div>
+                            <div id="mock-tools-transiciones"
+                                class="bg-white p-2 border-b gap-4 text-xs items-center h-12 hidden flex-wrap">
+                                <span class="px-2">🌀 Desvanecer</span><span class="px-2">⬅️ Empujar</span><span
+                                    class="px-2">⏱️ Duración</span>
+                            </div>
+                            <div class="mock-workspace">
+                                <div class="w-14 bg-stone-100 border-r p-2 flex flex-col gap-2">
+                                    <div class="h-8 bg-white border border-orange-400"></div>
+                                    <div class="h-8 bg-white border"></div>
+                                </div>
+                                <div class="mock-slide-area">
+                                    <div class="mock-slide">
+                                        <div
+                                            class="border border-dashed border-stone-300 rounded p-2 text-xs text-stone-400 text-center">
+                                            Haga clic para agregar título</div>
+                                        <div
+                                            class="border border-dashed border-stone-300 rounded p-2 text-xs text-stone-400 text-center flex-1">
+                                            Haga clic para agregar subtítulo</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="bg-stone-50 p-1.5 flex justify-between text-[10px] text-stone-500">Diapositiva 1
+                                de 2 | 🔍 72%</div>
+                        </div>
+                    </div>
+                    <div class="mt-6 flex justify-end">
+                        <button
+                            class="mark-complete-btn bg-orange-600 hover:bg-orange-700 text-white font-bold py-2.5 px-6 rounded-xl shadow transition"
+                            data-mod="2">✅ Marcar como Completado</button>
+                    </div>
+                </section>
+
+                <!-- Módulo 3: Creación (Extendido) -->
+                <section id="mod-3" class="content-section hidden">
+                    <div class="mb-6"><span class="text-orange-600 font-bold text-xs tracking-widest uppercase">Módulo
+                            3</span>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-stone-800 mt-1 mb-2">Creación de una Presentación
+                        </h2>
+                        <p class="text-stone-600">Desde cero o con plantillas profesionales.</p>
+                    </div>
+                    <div class="card p-6 space-y-6">
+                        <div class="flex gap-4"><span
+                                class="w-8 h-8 rounded-full bg-orange-100 text-orange-700 flex items-center justify-center font-bold shrink-0">1</span>
+                            <div>
+                                <h4 class="font-bold text-lg">Nueva presentación</h4>
+                                <p class="text-stone-600">Archivo → Nuevo → "Presentación en blanco" o selecciona una
+                                    plantilla. Las plantillas incluyen paletas de colores y fuentes coordinadas.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4"><span
+                                class="w-8 h-8 rounded-full bg-orange-100 text-orange-700 flex items-center justify-center font-bold shrink-0">2</span>
+                            <div>
+                                <h4 class="font-bold text-lg">Guardar correctamente</h4>
+                                <p class="text-stone-600">Usa <kbd
+                                        class="bg-stone-200 px-2 py-0.5 rounded text-sm">Ctrl+G</kbd>. Formato
+                                    recomendado: <strong>.pptx</strong>. Para compatibilidad total, también exporta a
+                                    PDF.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4"><span
+                                class="w-8 h-8 rounded-full bg-orange-100 text-orange-700 flex items-center justify-center font-bold shrink-0">3</span>
+                            <div>
+                                <h4 class="font-bold text-lg">Abrir y recuperar</h4>
+                                <p class="text-stone-600">PowerPoint guarda versiones automáticas en la nube (OneDrive).
+                                    En Archivo → Información puedes recuperar borradores no guardados.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-6 flex justify-end">
+                        <button
+                            class="mark-complete-btn bg-orange-600 hover:bg-orange-700 text-white font-bold py-2.5 px-6 rounded-xl shadow transition"
+                            data-mod="3">✅ Marcar como Completado</button>
+                    </div>
+                </section>
+
+                <!-- Módulo 4: Diapositivas (Extendido) -->
+                <section id="mod-4" class="content-section hidden">
+                    <div class="mb-6"><span class="text-orange-600 font-bold text-xs tracking-widest uppercase">Módulo
+                            4</span>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-stone-800 mt-1 mb-2">Manejo y Diseños de
+                            Diapositivas</h2>
+                        <p class="text-stone-600">Organiza tu contenido con layouts inteligentes.</p>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                        <div class="card p-5 text-center"><span class="text-3xl">➕</span>
+                            <h4 class="font-bold mt-2">Agregar</h4>
+                            <p class="text-xs text-stone-500">Inicio → Nueva diapositiva</p>
+                        </div>
+                        <div class="card p-5 text-center"><span class="text-3xl">❌</span>
+                            <h4 class="font-bold mt-2">Eliminar</h4>
+                            <p class="text-xs text-stone-500">Clic derecho en miniatura → Eliminar</p>
+                        </div>
+                        <div class="card p-5 text-center"><span class="text-3xl">📋</span>
+                            <h4 class="font-bold mt-2">Duplicar</h4>
+                            <p class="text-xs text-stone-500">Clic derecho → Duplicar diapositiva</p>
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-bold text-stone-800 mb-3">📐 Diseños de diapositiva (Layouts)</h3>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+                        <div class="bg-white p-2 rounded border hover:border-orange-400 transition cursor-pointer">
+                            <div class="h-20 bg-stone-100 flex flex-col justify-center items-center gap-1 border">
+                                <div class="w-3/4 h-3 bg-stone-300"></div>
+                                <div class="w-1/2 h-2 bg-stone-200"></div>
+                            </div>
+                            <p class="text-xs font-bold mt-1">Título</p>
+                        </div>
+                        <div class="bg-white p-2 rounded border hover:border-orange-400 transition cursor-pointer">
+                            <div class="h-20 bg-stone-100 flex flex-col p-2 gap-1 border">
+                                <div class="w-full h-3 bg-stone-300"></div>
+                                <div class="flex-1 bg-stone-200"></div>
+                            </div>
+                            <p class="text-xs font-bold mt-1">Título y contenido</p>
+                        </div>
+                        <div class="bg-white p-2 rounded border hover:border-orange-400 transition cursor-pointer">
+                            <div class="h-20 bg-stone-100 flex p-2 gap-1 border">
+                                <div class="w-1/2 bg-stone-200"></div>
+                                <div class="w-1/2 bg-stone-200"></div>
+                            </div>
+                            <p class="text-xs font-bold mt-1">Dos objetos</p>
+                        </div>
+                        <div class="bg-white p-2 rounded border hover:border-orange-400 transition cursor-pointer">
+                            <div class="h-20 bg-stone-100 border"></div>
+                            <p class="text-xs font-bold mt-1">En blanco</p>
+                        </div>
+                    </div>
+                    <div class="mt-6 flex justify-end">
+                        <button
+                            class="mark-complete-btn bg-orange-600 hover:bg-orange-700 text-white font-bold py-2.5 px-6 rounded-xl shadow transition"
+                            data-mod="4">✅ Marcar como Completado</button>
+                    </div>
+                </section>
+
+                <!-- Módulo 5: Inserción (Extendido) -->
+                <section id="mod-5" class="content-section hidden">
+                    <div class="mb-6"><span class="text-orange-600 font-bold text-xs tracking-widest uppercase">Módulo
+                            5</span>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-stone-800 mt-1 mb-2">Inserción de Contenido
+                            Multimedia</h2>
+                        <p class="text-stone-600">Imágenes, gráficos, video y más.</p>
+                    </div>
+                    <div class="grid grid-cols-2 md:grid-cols-3 gap-4 mb-6">
+                        <div class="card p-4 text-center"><span class="text-3xl">📝</span>
+                            <h4 class="font-bold text-sm">Cuadro de texto</h4>
+                            <p class="text-xs text-stone-500">Insertar → Cuadro de texto</p>
+                        </div>
+                        <div class="card p-4 text-center"><span class="text-3xl">🖼️</span>
+                            <h4 class="font-bold text-sm">Imágenes</h4>
+                            <p class="text-xs text-stone-500">Desde archivo o en línea</p>
+                        </div>
+                        <div class="card p-4 text-center"><span class="text-3xl">🔷</span>
+                            <h4 class="font-bold text-sm">Formas</h4>
+                            <p class="text-xs text-stone-500">Flechas, círculos, diagramas</p>
+                        </div>
+                        <div class="card p-4 text-center"><span class="text-3xl">😊</span>
+                            <h4 class="font-bold text-sm">Iconos</h4>
+                            <p class="text-xs text-stone-500">Librería integrada gratuita</p>
+                        </div>
+                        <div class="card p-4 text-center"><span class="text-3xl">📊</span>
+                            <h4 class="font-bold text-sm">Gráficos</h4>
+                            <p class="text-xs text-stone-500">Vinculados a Excel</p>
+                        </div>
+                        <div class="card p-4 text-center"><span class="text-3xl">🎬</span>
+                            <h4 class="font-bold text-sm">Video</h4>
+                            <p class="text-xs text-stone-500">Local o desde YouTube</p>
+                        </div>
+                    </div>
+                    <p class="text-stone-600 text-sm">Todos estos elementos se encuentran en la pestaña
+                        <strong>Insertar</strong>. Recuerda que menos es más: no satures una diapositiva con demasiados
+                        objetos.
+                    </p>
+                    <div class="mt-6 flex justify-end">
+                        <button
+                            class="mark-complete-btn bg-orange-600 hover:bg-orange-700 text-white font-bold py-2.5 px-6 rounded-xl shadow transition"
+                            data-mod="5">✅ Marcar como Completado</button>
+                    </div>
+                </section>
+
+                <!-- Módulo 6: Diseño y Formato (Extendido) -->
+                <section id="mod-6" class="content-section hidden">
+                    <div class="mb-6"><span class="text-orange-600 font-bold text-xs tracking-widest uppercase">Módulo
+                            6</span>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-stone-800 mt-1 mb-2">Diseño Visual y Formato
+                            Profesional</h2>
+                        <p class="text-stone-600">Principios de diseño para no diseñadores.</p>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                        <div class="card p-5">
+                            <h3 class="font-bold text-lg mb-3">🎨 Prueba de Temas</h3>
+                            <div class="flex gap-2 mb-3">
+                                <button onclick="changeTheme('bg-slate-800','text-white','bg-slate-500')"
+                                    class="w-7 h-7 rounded-full bg-slate-800 border-2 border-white shadow"
+                                    title="Tema oscuro"></button>
+                                <button onclick="changeTheme('bg-blue-800','text-white','bg-blue-400')"
+                                    class="w-7 h-7 rounded-full bg-blue-800 border-2 border-white shadow"
+                                    title="Tema azul"></button>
+                                <button onclick="changeTheme('bg-emerald-100','text-emerald-900','bg-emerald-300')"
+                                    class="w-7 h-7 rounded-full bg-emerald-100 border-2 border-white shadow"
+                                    title="Tema claro"></button>
+                            </div>
+                            <div id="demo-slide-theme"
+                                class="w-full aspect-video bg-slate-800 text-white p-5 rounded shadow-inner flex flex-col justify-center transition-colors duration-300">
+                                <h4 class="text-xl font-bold mb-2">Título Principal</h4>
+                                <div id="demo-slide-accent" class="w-12 h-1 bg-slate-500 mb-3 transition-colors"></div>
+                                <p class="text-xs opacity-80">Los temas globales aseguran consistencia en colores y
+                                    fuentes.</p>
+                            </div>
+                        </div>
+                        <div class="space-y-4">
+                            <div class="bg-amber-50 p-4 rounded-xl border border-amber-200">
+                                <h4 class="font-bold text-amber-800">📏 Regla 6x6</h4>
+                                <p class="text-sm text-amber-700">Máximo 6 viñetas por diapositiva, 6 palabras por
+                                    viñeta.</p>
+                            </div>
+                            <div class="bg-stone-50 p-4 rounded-xl border">
+                                <h4 class="font-bold">✨ Contraste y legibilidad</h4>
+                                <p class="text-sm text-stone-600">Texto oscuro sobre fondo claro, o viceversa. Tamaño
+                                    mínimo 24pt para cuerpo.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-6 flex justify-end">
+                        <button
+                            class="mark-complete-btn bg-orange-600 hover:bg-orange-700 text-white font-bold py-2.5 px-6 rounded-xl shadow transition"
+                            data-mod="6">✅ Marcar como Completado</button>
+                    </div>
+                </section>
+
+                <!-- Módulo 7: Animaciones (Extendido) -->
+                <section id="mod-7" class="content-section hidden">
+                    <div class="mb-6"><span class="text-orange-600 font-bold text-xs tracking-widest uppercase">Módulo
+                            7</span>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-stone-800 mt-1 mb-2">Animaciones y Transiciones
+                        </h2>
+                        <p class="text-stone-600">Movimiento con propósito.</p>
+                    </div>
+                    <div class="card p-6 mb-6">
+                        <h3 class="font-bold text-lg mb-2">🌀 Transiciones (entre diapositivas)</h3>
+                        <p class="text-stone-600 text-sm mb-3">Efecto al pasar de una diapositiva a otra. Recomendado:
+                            "Desvanecer" o "Empujar". Evita efectos exagerados como "Origami".</p>
+                        <h3 class="font-bold text-lg mb-2 mt-4">✨ Animaciones (dentro de la diapositiva)</h3>
+                        <p class="text-stone-600 text-sm mb-4">Aplicadas a elementos individuales. Úsalas con moderación
+                            para dirigir la atención.</p>
+                        <div class="bg-white border rounded-xl p-4 flex flex-col items-center">
+                            <h4 class="font-bold mb-3 text-sm">Laboratorio de Animación</h4>
+                            <div class="flex gap-3 mb-4 flex-wrap justify-center">
+                                <button onclick="triggerAnim('anim-fade')"
+                                    class="px-4 py-2 bg-stone-100 hover:bg-stone-200 rounded-lg text-sm font-bold transition">Desvanecer</button>
+                                <button onclick="triggerAnim('anim-slide')"
+                                    class="px-4 py-2 bg-stone-100 hover:bg-stone-200 rounded-lg text-sm font-bold transition">Desplazar</button>
+                                <button onclick="triggerAnim('anim-bounce')"
+                                    class="px-4 py-2 bg-stone-100 hover:bg-stone-200 rounded-lg text-sm font-bold transition">Rebote</button>
+                            </div>
+                            <div
+                                class="h-32 w-full flex justify-center items-center bg-stone-50 border border-dashed border-stone-300 rounded-lg">
+                                <div id="anim-target" class="demo-box">Objeto</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-6 flex justify-end">
+                        <button
+                            class="mark-complete-btn bg-orange-600 hover:bg-orange-700 text-white font-bold py-2.5 px-6 rounded-xl shadow transition"
+                            data-mod="7">✅ Marcar como Completado</button>
+                    </div>
+                </section>
+
+                <!-- Módulo 8: Presentación en vivo (Extendido) -->
+                <section id="mod-8" class="content-section hidden">
+                    <div class="mb-6"><span class="text-orange-600 font-bold text-xs tracking-widest uppercase">Módulo
+                            8</span>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-stone-800 mt-1 mb-2">Exposición y Presentación en
+                            Vivo</h2>
+                        <p class="text-stone-600">Controla la sala como un profesional.</p>
+                    </div>
+                    <div class="card p-5 mb-6">
+                        <h3 class="font-bold text-lg mb-3 border-b pb-2">⌨️ Atajos de teclado esenciales</h3>
+                        <div class="grid grid-cols-2 gap-3 text-sm">
+                            <div><kbd class="bg-stone-200 px-2 py-1 rounded font-bold">F5</kbd> <span
+                                    class="ml-2">Iniciar desde el principio</span></div>
+                            <div><kbd class="bg-stone-200 px-2 py-1 rounded font-bold">Mayús+F5</kbd> <span
+                                    class="ml-2">Desde diapositiva actual</span></div>
+                            <div><kbd class="bg-stone-200 px-2 py-1 rounded font-bold">Esc</kbd> <span
+                                    class="ml-2">Salir de presentación</span></div>
+                            <div><kbd class="bg-stone-200 px-2 py-1 rounded font-bold">B</kbd> / <kbd
+                                    class="bg-stone-200 px-2 py-1 rounded font-bold">N</kbd> <span class="ml-2">Pantalla
+                                    negra/blanca</span></div>
+                        </div>
+                    </div>
+                    <div class="bg-amber-50 p-5 rounded-xl border border-amber-200">
+                        <h4 class="font-bold text-amber-800 mb-2">🎤 Consejos de presentador</h4>
+                        <ul class="list-disc pl-5 text-sm text-amber-900 space-y-1">
+                            <li>Usa la <strong>Vista del Presentador</strong> para ver notas y tiempo.</li>
+                            <li>No leas textualmente las diapositivas; son un apoyo visual.</li>
+                            <li>Practica con anticipación para ajustar el ritmo.</li>
+                        </ul>
+                    </div>
+                    <div class="mt-6 flex justify-end">
+                        <button
+                            class="mark-complete-btn bg-orange-600 hover:bg-orange-700 text-white font-bold py-2.5 px-6 rounded-xl shadow transition"
+                            data-mod="8">✅ Marcar como Completado</button>
+                    </div>
+                </section>
+
+                <!-- Módulo 9: Exportación (Extendido) -->
+                <section id="mod-9" class="content-section hidden">
+                    <div class="mb-6"><span class="text-orange-600 font-bold text-xs tracking-widest uppercase">Módulo
+                            9</span>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-stone-800 mt-1 mb-2">Exportación y Distribución
+                        </h2>
+                        <p class="text-stone-600">Comparte tu trabajo en el formato adecuado.</p>
+                    </div>
+                    <div class="overflow-x-auto card">
+                        <table class="w-full text-left text-sm">
+                            <thead>
+                                <tr class="bg-stone-100">
+                                    <th class="p-3 font-bold">Formato</th>
+                                    <th class="p-3 font-bold">Extensión</th>
+                                    <th class="p-3 font-bold">Uso ideal</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="border-t">
+                                    <td class="p-3 font-semibold">Presentación</td>
+                                    <td class="p-3">.pptx</td>
+                                    <td class="p-3">Edición y proyección con PowerPoint.</td>
+                                </tr>
+                                <tr class="border-t">
+                                    <td class="p-3 font-semibold">PDF</td>
+                                    <td class="p-3">.pdf</td>
+                                    <td class="p-3">Distribución final, impresión, sin animaciones.</td>
+                                </tr>
+                                <tr class="border-t">
+                                    <td class="p-3 font-semibold">Presentación auto-ejecutable</td>
+                                    <td class="p-3">.ppsx</td>
+                                    <td class="p-3">Inicia automáticamente en pantalla completa.</td>
+                                </tr>
+                                <tr class="border-t">
+                                    <td class="p-3 font-semibold">Video</td>
+                                    <td class="p-3">.mp4</td>
+                                    <td class="p-3">Para YouTube o envío con narración grabada.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="mt-6 flex justify-end">
+                        <button
+                            class="mark-complete-btn bg-orange-600 hover:bg-orange-700 text-white font-bold py-2.5 px-6 rounded-xl shadow transition"
+                            data-mod="9">✅ Marcar como Completado</button>
+                    </div>
+                </section>
+
+                <!-- Módulo 10: Ejercicio final (Extendido) -->
+                <section id="mod-10" class="content-section hidden">
+                    <div class="mb-6"><span class="text-orange-600 font-bold text-xs tracking-widest uppercase">Módulo
+                            10</span>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-stone-800 mt-1 mb-2">Ejercicio Práctico Final
+                        </h2>
+                        <p class="text-stone-600">Aplica todo lo aprendido en un proyecto real.</p>
+                    </div>
+                    <div class="card p-6">
+                        <h3 class="text-xl font-bold text-stone-800 mb-4">📋 Misión: "Mi Ciudad Favorita"</h3>
+                        <p class="text-stone-600 mb-4">Crea una presentación de 4 diapositivas siguiendo estas
+                            instrucciones:</p>
+                        <ol class="list-decimal pl-5 space-y-3 text-stone-700">
+                            <li><strong>Diapositiva 1:</strong> Título con nombre de la ciudad y tu nombre. Aplica un
+                                tema desde la pestaña Diseño.</li>
+                            <li><strong>Diapositiva 2:</strong> "¿Por qué visitarla?" con 3 razones en viñetas.</li>
+                            <li><strong>Diapositiva 3:</strong> Dos objetos: lugares de interés (texto) + imagen
+                                representativa.</li>
+                            <li><strong>Diapositiva 4:</strong> "¡Gracias!" con transición "Desvanecer" en todas las
+                                diapositivas.</li>
+                            <li><strong>Exporta:</strong> Guarda como .pptx y también como PDF.</li>
+                        </ol>
+                        <div
+                            class="mt-6 p-4 bg-green-50 border border-green-200 rounded-xl text-center text-green-800 font-bold">
+                            🎉 ¡Completaste el curso! Has adquirido las bases para crear presentaciones profesionales.
+                        </div>
+                    </div>
+                    <div class="mt-6 flex justify-end">
+                        <button
+                            class="mark-complete-btn bg-orange-600 hover:bg-orange-700 text-white font-bold py-2.5 px-6 rounded-xl shadow transition"
+                            data-mod="10">🏆 Finalizar Curso</button>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        (function () {
+            const courseModules = [
+                { id: 'mod-0', title: '🏠 Inicio / Panel', isMenu: true },
+                { id: 'mod-1', title: '1. Introducción', completed: false, isMenu: true },
+                { id: 'mod-2', title: '2. Primeros Pasos', completed: false, isMenu: true },
+                { id: 'mod-3', title: '3. Creación', completed: false, isMenu: true },
+                { id: 'mod-4', title: '4. Diapositivas', completed: false, isMenu: true },
+                { id: 'mod-5', title: '5. Inserción', completed: false, isMenu: true },
+                { id: 'mod-6', title: '6. Diseño y Formato', completed: false, isMenu: true },
+                { id: 'mod-7', title: '7. Animaciones', completed: false, isMenu: true },
+                { id: 'mod-8', title: '8. Presentación', completed: false, isMenu: true },
+                { id: 'mod-9', title: '9. Exportación', completed: false, isMenu: true },
+                { id: 'mod-10', title: '10. Ejercicio Final', completed: false, isMenu: true }
+            ];
+            let activeModule = 'mod-0';
+            let progressChart = null;
+            const mainContent = document.getElementById('main-content');
+            const progressBar = document.getElementById('header-progress-bar');
+            const progressText = document.getElementById('header-progress-text');
+            const readingProgress = document.getElementById('reading-progress');
+            const navMenu = document.getElementById('nav-menu');
+            const sidebar = document.getElementById('sidebar');
+
+            function renderNav() {
+                navMenu.innerHTML = '';
+                courseModules.filter(m => m.isMenu).forEach(mod => {
+                    const li = document.createElement('li');
+                    li.innerHTML = `<a href="#" onclick="navigateTo('${mod.id}');return false;" class="nav-link block py-2.5 px-4 text-sm ${mod.id === activeModule ? 'nav-active' : ''}" data-target="${mod.id}">${mod.title} ${mod.completed ? '<span class="text-green-500 float-right">✓</span>' : ''}</a>`;
+                    navMenu.appendChild(li);
+                });
+            }
+            window.navigateTo = function (targetId) {
+                activeModule = targetId;
+                document.querySelectorAll('.content-section').forEach(s => s.classList.add('hidden'));
+                const target = document.getElementById(targetId);
+                if (target) {
+                    target.classList.remove('hidden');
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+                document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('nav-active'));
+                const activeLink = document.querySelector(`.nav-link[data-target="${targetId}"]`);
+                if (activeLink) activeLink.classList.add('nav-active');
+                mainContent.scrollTop = 0;
+                if (window.innerWidth < 768) sidebar?.classList.add('hidden');
+            };
+            function updateProgress() {
+                const total = courseModules.filter(m => m.id !== 'mod-0').length;
+                const completed = courseModules.filter(m => m.completed).length;
+                const pct = Math.round((completed / total) * 100);
+                progressBar.style.width = pct + '%';
+                progressText.textContent = pct + '%';
+                if (progressChart) {
+                    progressChart.data.datasets[0].data = [completed, total - completed];
+                    progressChart.update();
+                }
+            }
+            function initChart() {
+                const ctx = document.getElementById('progressChart')?.getContext('2d');
+                if (!ctx) return;
+                const total = courseModules.filter(m => m.id !== 'mod-0').length;
+                progressChart = new Chart(ctx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Completado', 'Pendiente'],
+                        datasets: [{
+                            data: [0, total], backgroundColor: ['#c2410c', '#e7e5e4'],
+                            borderWidth: 0, hoverOffset: 6
+                        }]
+                    },
+                    options: {
+                        responsive: true, maintainAspectRatio: true, cutout: '75%',
+                        plugins: {
+                            legend: {
+                                position: 'bottom', labels: {
+                                    font: { family: 'Inter' },
+                                    color: '#44403c'
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+            document.querySelectorAll('.mark-complete-btn').forEach(btn => {
+                btn.addEventListener('click', function () {
+                    const modNum = this.dataset.mod;
+                    const mod = courseModules.find(m => m.id === `mod-${modNum}`);
+                    if (mod && !mod.completed) {
+                        mod.completed = true;
+                        this.textContent = '✅ Completado';
+                        this.classList.add('opacity-70', 'cursor-default');
+                        this.disabled = true;
+                        updateProgress();
+                        renderNav();
+                    }
+                });
+            });
+            mainContent.addEventListener('scroll', () => {
+                const st = mainContent.scrollTop,
+                    sh = mainContent.scrollHeight - mainContent.clientHeight;
+                readingProgress.style.width = sh > 0 ? Math.min((st / sh) * 100, 100) + '%' : '0%';
+            });
+            document.getElementById('mobile-menu-btn')?.addEventListener('click', () => sidebar?.classList.toggle(
+                'hidden'));
+            window.changeMockTab = function (tab, el) {
+                document.querySelectorAll('.mock-ribbon-tab').forEach(t => t.classList.remove('active'));
+                el.classList.add('active');
+                ['inicio', 'insertar', 'diseno', 'transiciones'].forEach(id => {
+                    const tool = document.getElementById('mock-tools-' + id);
+                    if (tool) tool.classList.add('hidden');
+                });
+                document.getElementById('mock-tools-' + tab)?.classList.remove('hidden');
+            };
+            window.changeTheme = function (bg, text, accent) {
+                const slide = document.getElementById('demo-slide-theme');
+                const bar = document.getElementById('demo-slide-accent');
+                if (slide) slide.className =
+                    `w-full aspect-video p-5 rounded shadow-inner flex flex-col justify-center transition-colors duration-300 ${bg} ${text}`;
+                if (bar) bar.className = `w-12 h-1 mb-3 transition-colors duration-300 ${accent}`;
+            };
+            window.triggerAnim = function (cls) {
+                const target = document.getElementById('anim-target');
+                if (!target) return;
+                target.className = 'demo-box';
+                void target.offsetWidth;
+                target.classList.add(cls);
+            };
+            renderNav();
+            initChart();
+            updateProgress();
+        })();
+    </script>
+</body>
+
+</html>

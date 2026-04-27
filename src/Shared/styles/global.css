@@ -493,3 +493,11 @@ details[open] .accordion-icon {
         padding: 1rem
     }
 }
+
+@utility no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+    &::-webkit-scrollbar {
+        display: none;
+    }
+}

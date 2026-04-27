@@ -1,0 +1,115 @@
+---
+// src/pages/404.astro
+import Layout from "@/Shared/layouts/Layout.astro";
+---
+
+<Layout title="404 · Señal perdida en el hiperespacio" noSidebar={true}>
+    <div
+        class="fixed inset-0 flex items-center justify-center overflow-hidden bg-black"
+    >
+        <!-- Fondo degradado espacial -->
+        <div
+            class="absolute inset-0 bg-gradient-to-br from-gray-900 via-purple-950 to-black opacity-90"
+        >
+        </div>
+
+        <!-- Nebulosa central -->
+        <div
+            class="absolute left-1/2 top-1/2 h-[60rem] w-[60rem] -translate-x-1/2 -translate-y-1/2 bg-[radial-gradient(circle,rgba(0,255,255,0.08)_0%,transparent_60%)] blur-3xl"
+        >
+        </div>
+
+        <!-- Anillos giratorios -->
+        <div
+            class="absolute left-1/2 top-1/2 h-96 w-96 -translate-x-1/2 -translate-y-1/2 rounded-full border border-cyan-500/20 animate-[spin_15s_linear_infinite]"
+        >
+        </div>
+        <div
+            class="absolute left-1/2 top-1/2 h-80 w-80 -translate-x-1/2 -translate-y-1/2 rounded-full border border-purple-500/20 animate-[spin_20s_linear_infinite]"
+        >
+        </div>
+
+        <!-- Contenido principal con animación de entrada -->
+        <div
+            class="relative z-10 max-w-2xl px-4 text-center animate-[fadeInUp_0.8s_ease-out]"
+        >
+            <!-- Código 404 con glow y pulso -->
+            <h1
+                class="animate-pulse bg-gradient-to-br from-cyan-400 via-blue-500 to-purple-500 bg-clip-text text-9xl font-black tracking-tighter text-transparent drop-shadow-[0_0_35px_rgba(0,255,255,0.4)] md:text-[12rem]"
+            >
+                404
+            </h1>
+
+            <!-- Mensaje principal -->
+            <p
+                class="mt-4 font-mono text-xl tracking-wide text-cyan-200/90 md:text-2xl"
+            >
+                Señal perdida en el hiperespacio
+            </p>
+
+            <!-- Descripción -->
+            <p class="mx-auto mt-3 max-w-md text-base text-gray-400">
+                La página que buscas escapó de nuestra órbita. Te recomendamos
+                regresar a un lugar seguro.
+            </p>
+
+            <!-- Acciones -->
+            <div
+                class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4"
+            >
+                <!-- Botón "Ir al inicio" -->
+                <a
+                    href="/"
+                    class="group relative inline-flex items-center gap-2 rounded-full border border-cyan-400/30 bg-cyan-500/10 px-8 py-4 font-semibold text-cyan-300 transition-all duration-300 hover:border-cyan-400/60 hover:bg-cyan-500/20 hover:shadow-[0_0_25px_rgba(0,255,255,0.5)] focus:outline-none focus:ring-2 focus:ring-cyan-400 focus:ring-offset-2 focus:ring-offset-gray-900"
+                >
+                    <svg
+                        class="h-5 w-5 transition-transform duration-300 group-hover:-translate-x-1"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                    >
+                        <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                    </svg>
+                    Ir al inicio
+                </a>
+
+                <!-- Botón "Volver atrás" en #d946ef -->
+                <button
+                    onclick="history.back()"
+                    class="group relative inline-flex items-center gap-2 rounded-full border border-[#d946ef]/30 bg-[#d946ef]/10 px-8 py-4 font-semibold text-[#d946ef] transition-all duration-300 hover:border-[#d946ef]/60 hover:bg-[#d946ef]/20 hover:shadow-[0_0_25px_rgba(217,70,239,0.5)] focus:outline-none focus:ring-2 focus:ring-[#d946ef] focus:ring-offset-2 focus:ring-offset-gray-900"
+                >
+                    <svg
+                        class="h-5 w-5 transition-transform duration-300 group-hover:-translate-x-1"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                    >
+                        <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                    </svg>
+                    Volver atrás
+                </button>
+            </div>
+        </div>
+    </div>
+</Layout>
+
+<style is:global>
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px) scale(0.96);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+    }
+</style>

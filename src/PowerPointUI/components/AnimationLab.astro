@@ -1,0 +1,58 @@
+---
+---
+<section class="bg-white border border-slate-200 rounded-3xl p-8 shadow-2xl my-12">
+    <h3 class="text-xl font-bold text-slate-800 mb-6 text-center">
+        Laboratorio de Animación
+    </h3>
+    
+    <div class="flex justify-center gap-3 mb-8 flex-wrap">
+        <button class="anim-btn px-6 py-2 bg-slate-100 hover:bg-orange-100 hover:text-orange-700 rounded-full text-xs font-bold transition-all border border-slate-200" data-anim="fade">Desvanecer</button>
+        <button class="anim-btn px-6 py-2 bg-slate-100 hover:bg-orange-100 hover:text-orange-700 rounded-full text-xs font-bold transition-all border border-slate-200" data-anim="slide">Desplazar</button>
+        <button class="anim-btn px-6 py-2 bg-slate-100 hover:bg-orange-100 hover:text-orange-700 rounded-full text-xs font-bold transition-all border border-slate-200" data-anim="bounce">Rebote</button>
+        <button class="anim-btn px-6 py-2 bg-slate-100 hover:bg-orange-100 hover:text-orange-700 rounded-full text-xs font-bold transition-all border border-slate-200" data-anim="zoom">Zoom</button>
+    </div>
+
+    <div class="h-48 w-full flex justify-center items-center bg-slate-50 border-2 border-dashed border-slate-200 rounded-2xl relative overflow-hidden">
+        <div id="anim-target" class="w-32 h-32 bg-gradient-to-br from-orange-500 to-amber-400 rounded-2xl shadow-lg flex items-center justify-center text-white font-bold text-lg">
+            Objeto
+        </div>
+    </div>
+</section>
+
+<style>
+    @keyframes custom-fade { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes custom-slide { from { transform: translateX(-100px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+    @keyframes custom-bounce { 
+        0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+        40% { transform: translateY(-30px); }
+        60% { transform: translateY(-15px); }
+    }
+    @keyframes custom-zoom { from { transform: scale(0); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+    .animate-custom-fade { animation: custom-fade 0.6s ease-out forwards; }
+    .animate-custom-slide { animation: custom-slide 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .animate-custom-bounce { animation: custom-bounce 1s ease; }
+    .animate-custom-zoom { animation: custom-zoom 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+</style>
+
+<script is:inline>
+    document.addEventListener("astro:page-load", () => {
+        const btns = document.querySelectorAll('.anim-btn');
+        const target = document.getElementById('anim-target');
+
+        btns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const anim = btn.dataset.anim;
+                
+                // Remove all animation classes
+                target.classList.remove('animate-custom-fade', 'animate-custom-slide', 'animate-custom-bounce', 'animate-custom-zoom');
+                
+                // Trigger reflow
+                void target.offsetWidth;
+                
+                // Add new animation class
+                target.classList.add(`animate-custom-${anim}`);
+            });
+        });
+    });
+</script>

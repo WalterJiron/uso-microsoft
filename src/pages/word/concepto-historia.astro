@@ -1,23 +1,14 @@
 ---
-import Layout from "../../Shared/layouts/Layout.astro";
+import Layout from "@/Shared/layouts/Layout.astro";
+import ContentHeader from "@/Shared/components/ContentHeader.astro";
 ---
 
 <Layout title="Concepto e Historia">
     <article id="sec-2" class="content-section">
-        <header class="mb-10 pb-6" style="border-bottom:1px solid #e7e5e4;">
-            <p
-                style="font-size:0.7rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color: var(--accent);margin-bottom:0.5rem;"
-                class="font-display text-accent text-sm"
-            >
-                Capitulo 02
-            </p>
-            <h2
-                style="font-size:2.4rem;font-weight:700;line-height:1.15;"
-                class="font-display"
-            >
-                Naturaleza, Genesis e Historia de Microsoft Word
-            </h2>
-        </header>
+        <ContentHeader 
+            chapterNumber="02" 
+            title="Naturaleza, Genesis e Historia de Microsoft Word" 
+        />
         <div
             class="prose max-w-none text-base sm:text-lg leading-relaxed text-slate-700 space-y-5"
         >

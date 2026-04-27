@@ -1,0 +1,58 @@
+---
+import Layout from "@/Shared/layouts/Layout.astro";
+import ContentHeader from "@/Shared/components/ContentHeader.astro";
+import RibbonSimulator from "@/PowerPointUI/components/RibbonSimulator.astro";
+---
+
+<Layout title="Primeros Pasos e Interfaz">
+    <article class="content-section">
+        <ContentHeader
+            title="Arquitectura de la Interfaz"
+            chapterNumber="02"
+        />
+
+        <div class="prose max-w-none text-slate-700 leading-relaxed space-y-8">
+            <section>
+                <p class="text-lg">
+                    Comprender la disposición de las herramientas es el primer paso para la eficiencia. PowerPoint utiliza la <strong>Cinta de Opciones</strong> (Ribbon), una interfaz basada en pestañas que agrupa comandos lógicos para reducir el desorden visual y mejorar el flujo de trabajo.
+                </p>
+                <p>
+                    A diferencia de un procesador de textos, PowerPoint está optimizado para la manipulación de objetos espaciales. Cada elemento en una diapositiva es un objeto independiente que puede ser animado, transformado o vinculado a datos externos.
+                </p>
+            </section>
+
+            <RibbonSimulator />
+
+            <section class="grid grid-cols-1 md:grid-cols-2 gap-8 my-10">
+                <div class="bg-white p-6 rounded-2xl border border-slate-200">
+                    <h4 class="font-bold text-slate-800 mb-3 uppercase tracking-tight text-sm">Vistas de Presentación</h4>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Existen diferentes formas de visualizar tu trabajo: la <strong>Vista Normal</strong> para diseño, el <strong>Clasificador de Diapositivas</strong> para organizar la estructura general, y la <strong>Vista de Lectura</strong> para revisar transiciones sin ocupar toda la pantalla.
+                    </p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl border border-slate-200">
+                    <h4 class="font-bold text-slate-800 mb-3 uppercase tracking-tight text-sm">El Panel de Notas</h4>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Situado en la parte inferior, este panel permite añadir guiones o recordatorios que solo el presentador podrá ver durante la exposición en vivo, manteniendo el diseño de la diapositiva limpio para la audiencia.
+                    </p>
+                </div>
+            </section>
+
+            <div class="bg-blue-50 p-8 rounded-3xl border-l-4 border-blue-500 my-8 shadow-sm">
+                <h4 class="font-bold text-blue-900 mb-2 uppercase tracking-widest text-[10px]">Consejo de Productividad</h4>
+                <p class="text-sm text-blue-800 m-0">
+                    La mayoría de los usuarios expertos utilizan la combinación de teclas <kbd class="bg-white px-2 py-0.5 rounded border border-blue-200 font-mono text-[10px] shadow-sm">Ctrl + F1</kbd> para contraer o expandir la cinta de opciones, ganando hasta un 20% más de área visible de diseño en pantallas de laptops.
+                </p>
+            </div>
+
+            <div class="pt-10 flex justify-between items-center border-t border-slate-100 mt-16">
+                <a href="/power-point" class="text-slate-500 hover:text-orange-600 font-bold text-xs uppercase tracking-widest transition-colors">
+                    Atrás
+                </a>
+                <a href="/power-point/creacion" class="bg-orange-600 hover:bg-orange-700 text-white font-bold py-4 px-10 rounded-2xl transition-all shadow-lg hover:shadow-orange-200 uppercase tracking-widest text-xs">
+                    Siguiente Módulo
+                </a>
+            </div>
+        </div>
+    </article>
+</Layout>

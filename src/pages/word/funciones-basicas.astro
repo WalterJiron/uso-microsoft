@@ -1,23 +1,14 @@
 ---
-import Layout from "../../Shared/layouts/Layout.astro";
+import Layout from "@/Shared/layouts/Layout.astro";
+import ContentHeader from "@/Shared/components/ContentHeader.astro";
 ---
 
 <Layout title="Funciones Basicas">
     <article id="sec-4" class="content-section">
-        <header class="mb-10 pb-6" style="border-bottom:1px solid #e7e5e4;">
-            <p
-                style="font-size:0.7rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color: var(--accent);margin-bottom:0.5rem;"
-                class="font-display text-accent text-sm"
-            >
-                Capitulo 04
-            </p>
-            <h2
-                style="font-size:3.5rem;font-weight:500;line-height:1.1;"
-                class="font-display text-slate-800"
-            >
-                Funcionalidades Basicas: El Cimiento de la Redaccion Digital
-            </h2>
-        </header>
+        <ContentHeader 
+            chapterNumber="04" 
+            title="Funcionalidades Básicas: El Cimiento de la Redacción Digital" 
+        />
         <p class="text-lg text-slate-700 mb-6">
             Para el usuario principiante, el primer paso hacia la alfabetización
             ofimática es el dominio de la gestión de archivos y la edición
@@ -127,3 +118,4 @@ import Layout from "../../Shared/layouts/Layout.astro";
         </div>
     </article>
 </Layout>
+

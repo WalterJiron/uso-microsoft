@@ -1,0 +1,32 @@
+---
+interface Props {
+    chapterNumber?: string;
+    title: string;
+    customLabel?: string;
+}
+
+const { chapterNumber, title, customLabel } = Astro.props;
+const labelPrefix = customLabel || "Capítulo";
+---
+
+<header class="mb-10 pb-6 border-b border-slate-200">
+    {
+        chapterNumber && (
+            <p class="font-sans text-brand-800 text-sm font-bold tracking-[0.2em] uppercase mb-2">
+                {labelPrefix} {chapterNumber}
+            </p>
+        )
+    }
+    {
+        !chapterNumber && customLabel && (
+            <p class="font-sans text-brand-600 text-sm font-bold tracking-[0.2em] uppercase mb-2">
+                {customLabel}
+            </p>
+        )
+    }
+    <h2
+        class="font-display text-slate-800 text-4xl md:text-[3.5rem] font-medium leading-[1.1]"
+    >
+        {title}
+    </h2>
+</header>

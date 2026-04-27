@@ -1,0 +1,125 @@
+---
+import Layout from "@/Shared/layouts/Layout.astro";
+import ContentHeader from "@/Shared/components/ContentHeader.astro";
+import ThemeLab from "@/PowerPointUI/components/ThemeLab.jsx";
+---
+
+<Layout title="Diseño Visual y Formato Profesional">
+    <article class="content-section">
+        <ContentHeader title="Principios de Diseño Visual" chapterNumber="06" />
+
+        <div class="prose max-w-none text-slate-700 leading-relaxed space-y-10">
+            <section>
+                <p class="text-lg">
+                    La estética de una presentación profesional no es subjetiva;
+                    se basa en principios de <strong>comunicación visual</strong
+                    >. Un diseño coherente refuerza la autoridad del presentador
+                    y facilita la lectura rápida de los puntos clave por parte
+                    de la audiencia.
+                </p>
+                <p>
+                    El uso de <strong>Temas</strong> en PowerPoint permite gestionar
+                    la identidad visual de forma centralizada. Un tema define no solo
+                    los colores de fondo, sino también las familias tipográficas y
+                    los efectos de los objetos, garantizando que cada diapositiva
+                    nueva herede automáticamente el estilo corporativo o académico.
+                </p>
+            </section>
+
+            <div
+                class="grid grid-cols-1 md:grid-cols-2 gap-10 my-12 items-start"
+            >
+                <ThemeLab client:load />
+
+                <div class="space-y-6">
+                    <div
+                        class="bg-slate-50 p-8 rounded-3xl border border-slate-100 shadow-sm"
+                    >
+                        <h4
+                            class="font-bold text-slate-900 uppercase tracking-widest text-[10px] mb-4"
+                        >
+                            Reglas de Legibilidad
+                        </h4>
+                        <div class="space-y-4">
+                            <div>
+                                <h5 class="text-sm font-bold text-slate-800">
+                                    La Regla 6x6
+                                </h5>
+                                <p
+                                    class="text-xs text-slate-600 leading-relaxed"
+                                >
+                                    Evite la fatiga visual limitando cada
+                                    diapositiva a un máximo de 6 líneas de texto
+                                    con 6 palabras por línea. Esto obliga a la
+                                    síntesis y claridad.
+                                </p>
+                            </div>
+                            <div>
+                                <h5 class="text-sm font-bold text-slate-800">
+                                    Contraste Cromático
+                                </h5>
+                                <p
+                                    class="text-xs text-slate-600 leading-relaxed"
+                                >
+                                    Utilice siempre textos oscuros sobre fondos
+                                    claros o viceversa. El contraste alto es
+                                    vital en auditorios con iluminación
+                                    ambiental fuerte.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div
+                        class="bg-orange-50 p-8 rounded-3xl border border-orange-100"
+                    >
+                        <h4
+                            class="font-bold text-orange-900 uppercase tracking-widest text-[10px] mb-2"
+                        >
+                            Jerarquía Tipográfica
+                        </h4>
+                        <p class="text-xs text-orange-800 leading-relaxed">
+                            Los títulos deben tener un tamaño mínimo de <strong
+                                >36pt</strong
+                            > y el cuerpo de texto de <strong>24pt</strong>.
+                            Cualquier tamaño inferior resultará ilegible para
+                            las personas situadas al fondo de una sala de
+                            conferencias mediana.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <section>
+                <h3 class="text-2xl font-bold text-slate-800 mb-4 text-center">
+                    Psicología del Color en Presentaciones
+                </h3>
+                <p class="text-center max-w-2xl mx-auto text-sm">
+                    La elección de la paleta de colores influye en la percepción
+                    emocional del mensaje. El <strong>azul</strong> transmite profesionalismo
+                    y confianza, el <strong>verde</strong> se asocia con crecimiento
+                    y salud, mientras que el <strong>naranja</strong> evoca energía
+                    y creatividad. Use los colores de acento con moderación para dirigir
+                    la mirada hacia los datos más importantes.
+                </p>
+            </section>
+
+            <div
+                class="pt-10 flex justify-between items-center border-t border-slate-100 mt-16"
+            >
+                <a
+                    href="/power-point/insercion"
+                    class="text-slate-500 hover:text-orange-600 font-bold text-xs uppercase tracking-widest transition-colors"
+                >
+                    Atrás
+                </a>
+                <a
+                    href="/power-point/animaciones"
+                    class="bg-orange-600 hover:bg-orange-700 text-white font-bold py-4 px-10 rounded-2xl transition-all shadow-lg hover:shadow-orange-200 uppercase tracking-widest text-xs"
+                >
+                    Siguiente Módulo
+                </a>
+            </div>
+        </div>
+    </article>
+</Layout>

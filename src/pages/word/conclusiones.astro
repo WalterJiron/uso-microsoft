@@ -1,23 +1,14 @@
 ---
-import Layout from "../../Shared/layouts/Layout.astro";
+import Layout from "@/Shared/layouts/Layout.astro";
+import ContentHeader from "@/Shared/components/ContentHeader.astro";
 ---
 
 <Layout title="Conclusiones">
     <article id="sec-10" class="content-section">
-        <header class="mb-10 pb-6" style="border-bottom:1px solid #e7e5e4;">
-            <p
-                style="font-size:0.7rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color: var(--accent);margin-bottom:0.5rem;"
-                class="font-display text-accent text-sm"
-            >
-                Capitulo 10
-            </p>
-            <h2
-                style="font-size:3.5rem;font-weight:500;line-height:1.1;"
-                class="font-display text-slate-800"
-            >
-                Conclusiones Generales
-            </h2>
-        </header>
+        <ContentHeader 
+            chapterNumber="10" 
+            title="Conclusiones Generales" 
+        />
         <div
             class="prose max-w-none text-lg text-slate-700 leading-relaxed bg-white p-8 rounded-xl shadow-sm border border-slate-100 relative overflow-hidden"
         >
@@ -65,3 +56,4 @@ import Layout from "../../Shared/layouts/Layout.astro";
         </div>
     </article>
 </Layout>
+

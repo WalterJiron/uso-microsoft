@@ -1,23 +1,24 @@
 ---
-import Layout from '../../Shared/layouts/Layout.astro';
-import ChecklistProgress from '../../ChecklistGuide/components/ChecklistProgress.astro';
-import ChecklistSections from '../../ChecklistGuide/components/ChecklistSections.astro';
-import ChecklistResult from '../../ChecklistGuide/components/ChecklistResult.astro';
+import Layout from "@/Shared/layouts/Layout.astro";
+import ContentHeader from "@/Shared/components/ContentHeader.astro";
+import ChecklistProgress from "@/ChecklistGuide/components/ChecklistProgress.astro";
+import ChecklistSections from "@/ChecklistGuide/components/ChecklistSections.astro";
+import ChecklistResult from "@/ChecklistGuide/components/ChecklistResult.astro";
 ---
+
 <Layout title="Checklist APA">
     <article id="sec-12" class="content-section">
-        <header class="mb-10 pb-6" style="border-bottom:1px solid #e7e5e4;">
-            <p style="font-size:0.7rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color: var(--accent);margin-bottom:0.5rem;" class="font-sans">
-                Checklist Interactiva</p>
-            <h2 style="font-size:3.5rem;font-weight:500;line-height:1.1;" class="font-display text-slate-800">
-                Lista de Verificacion APA 7 Antes de Entregar</h2>
-        </header>
-        <p class="text-lg text-slate-600 mb-6">Marca cada ítem completado. El progreso se registra
-            automáticamente para ayudarte a identificar qué falta antes de entregar tu trabajo.</p>
+        <ContentHeader
+            title="Lista de Verificación APA 7 Antes de Entregar"
+            customLabel="Checklist Interactiva"
+        />
+        <p class="text-lg text-slate-600 mb-6">
+            Marca cada ítem completado. El progreso se registra automáticamente
+            para ayudarte a identificar qué falta antes de entregar tu trabajo.
+        </p>
 
         <ChecklistProgress />
         <ChecklistSections />
         <ChecklistResult />
-
     </article>
 </Layout>

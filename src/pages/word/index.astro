@@ -1,24 +1,14 @@
 ---
-import Layout from "../../Shared/layouts/Layout.astro";
+import Layout from "@/Shared/layouts/Layout.astro";
+import ContentHeader from "@/Shared/components/ContentHeader.astro";
 ---
 
 <Layout title="Introduccion">
     <article id="sec-1" class="content-section">
-        <header class="mb-10 pb-6" style="border-bottom:1px solid #e7e5e4;">
-            <p
-                style="font-size:0.7rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color: var(--accent);margin-bottom:0.5rem;"
-                class="font-display text-accent text-sm"
-            >
-                Capitulo 01
-            </p>
-            <h2
-                style="font-size:3.5rem;font-weight:500;line-height:1.1;"
-                class="font-display text-slate-800"
-            >
-                Introduccion al Procesamiento de Textos en la Sociedad del
-                Conocimiento
-            </h2>
-        </header>
+        <ContentHeader
+            chapterNumber="01"
+            title="Introduccion al Procesamiento de Textos en la Sociedad del Conocimiento"
+        />
         <div
             class="prose max-w-none text-base leading-relaxed space-y-5"
             style="color:#44403c;"

@@ -1,28 +1,41 @@
 ---
-import Layout from '../../Shared/layouts/Layout.astro';
-import UiInteractiveSchema from '../../WordUI/components/UiInteractiveSchema.astro';
-import RibbonTabsTable from '../../WordUI/components/RibbonTabsTable.astro';
-import KeyboardShortcuts from '../../WordUI/components/KeyboardShortcuts.astro';
-import AdvancedTools from '../../WordUI/components/AdvancedTools.astro';
+import Layout from "@/Shared/layouts/Layout.astro";
+import ContentHeader from "@/Shared/components/ContentHeader.astro";
+import VideoTutorial from "@/WordUI/components/VideoTutorial.astro";
+import UiInteractiveSchema from "@/WordUI/components/UiInteractiveSchema.astro";
+import RibbonTabsTable from "@/WordUI/components/RibbonTabsTable.astro";
+import KeyboardShortcuts from "@/WordUI/components/KeyboardShortcuts.astro";
+import AdvancedTools from "@/WordUI/components/AdvancedTools.astro";
 ---
+
 <Layout title="Interfaz de Usuario">
     <article id="sec-3" class="content-section">
-        <header class="mb-10 pb-6" style="border-bottom:1px solid #e7e5e4;">
-            <p style="font-size:0.7rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color: var(--accent);margin-bottom:0.5rem;" class="font-display text-accent text-sm">
-                Capitulo 03</p>
-            <h2 style="font-size:3.5rem;font-weight:500;line-height:1.1;" class="font-display text-slate-800">
-                Arquitectura de la Interfaz de Usuario</h2>
-        </header>
-        <p class="text-lg text-slate-700 mb-6">La interfaz de usuario de Microsoft Word está diseñada bajo
-            una lógica de accesibilidad y profundidad funcional. El elemento más distintivo es la
-            <strong>Cinta de Opciones (Ribbon)</strong>, una estructura de pestañas que organiza los
-            comandos de forma lógica para minimizar el tiempo de búsqueda.
+        <ContentHeader
+            chapterNumber="03"
+            title="Arquitectura de la Interfaz de Usuario"
+        />
+
+        <p class="text-lg text-slate-700 mb-8 leading-relaxed">
+            La interfaz de usuario de Microsoft Word está diseñada bajo una
+            lógica de accesibilidad y profundidad funcional. El elemento más
+            distintivo es la
+            <strong>Cinta de Opciones (Ribbon)</strong>, una estructura de
+            pestañas que organiza los comandos de forma lógica para minimizar el
+            tiempo de búsqueda.
         </p>
-        
-        <UiInteractiveSchema />
-        <RibbonTabsTable />
-        <KeyboardShortcuts />
-        <AdvancedTools />
-        
+
+        <div class="space-y-12">
+            <UiInteractiveSchema />
+            <RibbonTabsTable />
+            <KeyboardShortcuts />
+            <AdvancedTools />
+
+            <VideoTutorial
+                videoId="KKVcWyZu4cw"
+                title="Curso de Word desde Cero"
+                caption="Tutorial Recomendado: Arquitectura y Herramientas"
+                start={6788}
+            />
+        </div>
     </article>
 </Layout>

@@ -1,23 +1,14 @@
 ---
-import Layout from "../../Shared/layouts/Layout.astro";
+import Layout from "@/Shared/layouts/Layout.astro";
+import ContentHeader from "@/Shared/components/ContentHeader.astro";
 ---
 
 <Layout title="Ejemplos Practicos">
     <article id="sec-9" class="content-section">
-        <header class="mb-10 pb-6" style="border-bottom:1px solid #e7e5e4;">
-            <p
-                style="font-size:0.7rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color: var(--accent);margin-bottom:0.5rem;"
-                class="font-display text-accent text-sm"
-            >
-                Capitulo 09
-            </p>
-            <h2
-                style="font-size:3.5rem;font-weight:500;line-height:1.1;"
-                class="font-display text-slate-800"
-            >
-                Ejemplos Practicos: De la Teoria a la Ejecucion
-            </h2>
-        </header>
+        <ContentHeader 
+            chapterNumber="09" 
+            title="Ejemplos Prácticos: De la Teoría a la Ejecución" 
+        />
         <p class="text-lg text-slate-700 mb-6">
             La teoría se consolida mediante la práctica. A continuación, flujos
             de trabajo paso a paso para las situaciones más comunes.
@@ -203,3 +194,4 @@ import Layout from "../../Shared/layouts/Layout.astro";
         });
     </script>
 </Layout>
+

@@ -1,0 +1,71 @@
+---
+import Layout from "@/Shared/layouts/Layout.astro";
+import ContentHeader from "@/Shared/components/ContentHeader.astro";
+---
+
+<Layout title="Creación de una Presentación">
+    <article class="content-section">
+        <ContentHeader
+            title="Inicio de Proyectos"
+            chapterNumber="03"
+        />
+
+        <div class="prose max-w-none text-slate-700 leading-relaxed space-y-8">
+            <section>
+                <p class="text-lg">
+                    Iniciar una presentación de forma correcta es fundamental para la consistencia técnica del archivo. PowerPoint permite comenzar desde una <strong>Plantilla</strong> profesional o desde una <strong>Presentación en Blanco</strong>, dependiendo del nivel de personalización requerido.
+                </p>
+                <p>
+                    El uso de plantillas no es solo por estética; estas incluyen una arquitectura predefinida de "Patrones de Diapositivas" que gestionan de forma automática la jerarquía de textos, ahorrando horas de ajuste manual en presentaciones extensas.
+                </p>
+            </section>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 my-10">
+                <div class="p-8 bg-white border border-slate-100 rounded-3xl shadow-sm hover:shadow-md transition-shadow">
+                    <h4 class="font-bold text-slate-800 mb-2">Nuevo Proyecto</h4>
+                    <p class="text-slate-600 text-xs leading-relaxed">
+                        Acceda a <strong>Archivo > Nuevo</strong>. Puede buscar plantillas en línea integradas que se ajusten al sector de su industria (Educación, Negocios, Medicina).
+                    </p>
+                </div>
+                <div class="p-8 bg-white border border-slate-100 rounded-3xl shadow-sm hover:shadow-md transition-shadow">
+                    <h4 class="font-bold text-slate-800 mb-2">Guardado Local</h4>
+                    <p class="text-slate-600 text-xs leading-relaxed">
+                        Use <kbd class="bg-slate-50 px-2 py-0.5 rounded border border-slate-200">Ctrl + G</kbd>. El formato estándar es <strong>.pptx</strong>, el cual comprime los recursos multimedia para optimizar el tamaño del archivo.
+                    </p>
+                </div>
+                <div class="p-8 bg-white border border-slate-100 rounded-3xl shadow-sm hover:shadow-md transition-shadow">
+                    <h4 class="font-bold text-slate-800 mb-2">Guardado en Nube</h4>
+                    <p class="text-slate-600 text-xs leading-relaxed">
+                        Al usar OneDrive, se activa el <strong>Autoguardado</strong>. Esto permite acceder al historial de versiones y recuperar ediciones realizadas en los últimos 30 días.
+                    </p>
+                </div>
+            </div>
+
+            <section class="bg-amber-50 p-8 rounded-3xl border border-amber-100 shadow-sm flex gap-6 items-start my-10">
+                <div class="space-y-2">
+                    <h5 class="font-bold text-amber-900 uppercase tracking-widest text-[10px]">IA y Asistencia</h5>
+                    <h4 class="text-lg font-bold text-amber-950">El Diseñador de PowerPoint</h4>
+                    <p class="text-sm text-amber-800 leading-relaxed m-0">
+                        Esta herramienta utiliza inteligencia artificial para analizar el contenido que usted agrega y sugerir diseños profesionales de forma instantánea. Si inserta una lista de fechas, el Diseñador puede convertirla automáticamente en una línea de tiempo visualmente atractiva sin intervención manual.
+                    </p>
+                </div>
+            </section>
+
+            <section>
+                <h3 class="text-2xl font-bold text-slate-800 mb-4">Exportación para Lectura</h3>
+                <p>
+                    A menudo, las presentaciones se distribuyen para ser leídas, no solo expuestas. En estos casos, se recomienda exportar el archivo como <strong>Documento PDF</strong>. Este formato garantiza que las fuentes personalizadas y la disposición de los objetos se mantengan intactas, independientemente de si el receptor tiene instalado el software o las fuentes necesarias.
+                </p>
+            </section>
+
+            <div class="pt-10 flex justify-between items-center border-t border-slate-100 mt-16">
+                <a href="/power-point/primeros-pasos" class="text-slate-500 hover:text-orange-600 font-bold text-xs uppercase tracking-widest transition-colors">
+                    Atrás
+                </a>
+                <a href="/power-point/diapositivas" class="bg-orange-600 hover:bg-orange-700 text-white font-bold py-4 px-10 rounded-2xl transition-all shadow-lg hover:shadow-orange-200 uppercase tracking-widest text-xs">
+                    Siguiente Módulo
+                </a>
+            </div>
+        </div>
+    </article>
+</Layout>

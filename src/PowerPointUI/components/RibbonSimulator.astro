@@ -1,0 +1,127 @@
+---
+---
+<div class="bg-slate-100 p-6 rounded-xl shadow-inner mb-8">
+    <h3 class="font-display text-center font-bold text-slate-600 mb-4 uppercase tracking-wide text-xs">Esquema Interactivo de PowerPoint</h3>
+    
+    <div class="flex flex-col border-2 border-slate-300 rounded-lg overflow-hidden bg-white shadow-lg font-sans">
+        <!-- Title Bar -->
+        <div class="bg-orange-700 text-white p-2.5 flex justify-between items-center text-xs">
+            <div class="flex space-x-2 items-center cursor-pointer hover:bg-orange-800 p-1.5 rounded transition sim-hotspot" onclick="showPPTInfo('title')">
+                <span class="font-bold">Presentación1 - PowerPoint</span>
+            </div>
+            <div class="flex space-x-2 cursor-pointer hover:bg-orange-800 p-1.5 rounded transition sim-hotspot" onclick="showPPTInfo('window')">
+                <span>_</span> <span>▢</span> <span>✕</span>
+            </div>
+        </div>
+        
+        <!-- Tabs -->
+        <div class="bg-slate-50 border-b border-slate-300 flex space-x-4 px-3 py-2 text-sm text-slate-700">
+            <span class="cursor-pointer hover:text-orange-600 font-semibold border-b-2 border-orange-600 sim-hotspot" onclick="showPPTInfo('tabs')">Inicio</span>
+            <span class="cursor-pointer hover:text-orange-600 sim-hotspot" onclick="showPPTInfo('tabs')">Insertar</span>
+            <span class="cursor-pointer hover:text-orange-600 sim-hotspot" onclick="showPPTInfo('tabs')">Diseño</span>
+            <span class="cursor-pointer hover:text-orange-600 sim-hotspot" onclick="showPPTInfo('tabs')">Transiciones</span>
+        </div>
+
+        <!-- Ribbon Content -->
+        <div class="bg-slate-100 p-3 flex space-x-6 border-b border-slate-300 text-xs text-slate-600 cursor-pointer hover:bg-slate-200 transition sim-hotspot" onclick="showPPTInfo('ribbon')">
+            <div class="flex flex-col items-center border-r border-slate-300 pr-4">
+                <div class="w-6 h-6 bg-slate-300 rounded mb-1"></div>
+                <span class="font-bold">Pegar</span>
+            </div>
+            <div class="flex flex-col items-center border-r border-slate-300 px-4">
+                <div class="w-6 h-6 bg-orange-200 rounded mb-1 border border-orange-300"></div>
+                <span class="font-bold text-center leading-tight">Nueva<br/>Diapositiva</span>
+            </div>
+            <div class="flex items-center gap-2 px-4">
+                <span class="font-bold text-sm">N</span>
+                <span class="italic text-sm">K</span>
+                <span class="underline text-sm">S</span>
+                <span class="ml-2 bg-white px-2 py-0.5 rounded border border-slate-200">Arial</span>
+            </div>
+        </div>
+
+        <!-- Main Workspace -->
+        <div class="flex h-64 bg-slate-200">
+            <!-- Thumbnails Pane -->
+            <div class="w-16 sm:w-24 bg-white border-r border-slate-300 p-2 flex flex-col gap-2 cursor-pointer sim-hotspot" onclick="showPPTInfo('thumbnails')">
+                <div class="aspect-video bg-white border-2 border-orange-500 shadow-sm rounded-sm"></div>
+                <div class="aspect-video bg-slate-100 border border-slate-200 rounded-sm"></div>
+            </div>
+            
+            <!-- Slide Editor -->
+            <div class="flex-1 flex justify-center items-center p-4 cursor-pointer sim-hotspot relative group" onclick="showPPTInfo('workspace')">
+                <div class="w-full max-w-sm aspect-video bg-white shadow-lg border border-slate-300 flex flex-col p-6 gap-4 relative">
+                    <div class="border border-dashed border-slate-300 h-10 flex items-center justify-center text-[10px] text-slate-400">Haga clic para agregar título</div>
+                    <div class="border border-dashed border-slate-300 flex-1 flex items-center justify-center text-[10px] text-slate-400">Haga clic para agregar subtítulo</div>
+                    
+                    <div class="absolute inset-0 bg-orange-500/5 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+                        <span class="bg-white px-3 py-1.5 rounded-lg shadow text-orange-800 font-bold text-xs uppercase tracking-wider">Editor de Diapositivas</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Status Bar -->
+        <div class="bg-slate-100 text-slate-500 text-[10px] p-2 px-4 flex justify-between cursor-pointer hover:bg-slate-200 transition sim-hotspot" onclick="showPPTInfo('status')">
+            <span>Diapositiva 1 de 2 | Castellano</span>
+            <span class="flex items-center gap-2">Notas | Vista | <input type="range" class="w-14" value="72"> 72%</span>
+        </div>
+    </div>
+
+    <!-- Info Panel -->
+    <div id="ppt-info-panel" class="mt-4 bg-white p-5 border-l-4 border-orange-500 rounded-lg shadow-sm min-h-[100px] transition-all">
+        <p class="text-slate-500 italic">Haga clic en los elementos de la interfaz para conocer sus funciones detalladas.</p>
+    </div>
+</div>
+
+<style>
+    @reference "../../Shared/styles/global.css";
+    
+    .sim-hotspot {
+        @apply transition-all duration-300;
+    }
+    
+    .sim-hotspot:hover {
+        @apply bg-orange-500/5;
+        outline: 1px solid rgba(194, 65, 12, 0.3);
+    }
+    
+    .active-spot {
+        @apply !bg-orange-500/10;
+        outline: 2px solid #c2410c !important;
+        outline-offset: -2px;
+    }
+</style>
+
+<script is:inline>
+    document.addEventListener("astro:page-load", () => {
+        window.showPPTInfo = function(section) {
+            const panel = document.getElementById('ppt-info-panel');
+            if (!panel) return;
+            
+            const info = {
+                'title': '<h4 class="font-bold text-orange-800">Barra de Título</h4><p class="text-sm mt-1 text-slate-600 leading-relaxed">Muestra el nombre del archivo actual y la aplicación. Es la zona donde se gestiona el guardado en la nube si está activo OneDrive.</p>',
+                'tabs': '<h4 class="font-bold text-orange-800">Pestañas de la Cinta</h4><p class="text-sm mt-1 text-slate-600 leading-relaxed">Cada pestaña agrupa herramientas relacionadas. <strong>Inicio</strong> contiene lo más usado, <strong>Insertar</strong> es para objetos externos y <strong>Diseño</strong> para la estética global.</p>',
+                'ribbon': '<h4 class="font-bold text-orange-800">Cinta de Opciones (Ribbon)</h4><p class="text-sm mt-1 text-slate-600 leading-relaxed">Es el menú principal donde se encuentran todos los comandos. Cambia dinámicamente según la pestaña seleccionada en la parte superior.</p>',
+                'thumbnails': '<h4 class="font-bold text-orange-800">Panel de Navegación</h4><p class="text-sm mt-1 text-slate-600 leading-relaxed">Muestra miniaturas de todas las diapositivas. Permite reordenar, duplicar o eliminar diapositivas rápidamente mediante arrastre o clic derecho.</p>',
+                'workspace': '<h4 class="font-bold text-orange-800">Área de Trabajo</h4><p class="text-sm mt-1 text-slate-600 leading-relaxed">Es el lienzo principal donde diseñas tu contenido. Utiliza marcadores de posición (cuadros punteados) para facilitar la inserción de texto y objetos.</p>',
+                'status': '<h4 class="font-bold text-orange-800">Barra de Estado</h4><p class="text-sm mt-1 text-slate-600 leading-relaxed">Muestra información contextual como el número de diapositiva actual, idioma del corrector y controles de visualización y zoom.</p>',
+                'window': '<h4 class="font-bold text-orange-800">Controles de Ventana</h4><p class="text-sm mt-1 text-slate-600 leading-relaxed">Permiten minimizar, maximizar o cerrar la aplicación de forma estándar en el sistema operativo.</p>'
+            };
+
+            panel.style.opacity = '0';
+            panel.style.transform = 'translateY(5px)';
+            
+            setTimeout(() => {
+                panel.innerHTML = info[section] || '';
+                panel.style.opacity = '1';
+                panel.style.transform = 'translateY(0)';
+            }, 150);
+
+            document.querySelectorAll('.sim-hotspot').forEach(el => el.classList.remove('active-spot'));
+            if(event && event.currentTarget) {
+                event.currentTarget.classList.add('active-spot');
+            }
+        };
+    });
+</script>

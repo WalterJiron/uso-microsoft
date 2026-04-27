@@ -1,0 +1,53 @@
+---
+interface Props {
+    videoId: string;
+    title: string;
+    caption: string;
+    start?: number;
+}
+
+const { videoId, title, caption, start = 0 } = Astro.props;
+const embedUrl = `https://www.youtube.com/embed/${videoId}?start=${start}`;
+---
+
+<div class="video-container group my-16 relative transition-all duration-300">
+    <div class="video-wrapper relative w-full aspect-video rounded-[var(--radius)] overflow-hidden shadow-[var(--shadow-premium)] border border-white/10 bg-black transition-all duration-300 group-hover:-translate-y-2 group-hover:shadow-[var(--shadow-glow),var(--shadow-lg)] group-hover:border-brand-400/40">
+        <iframe
+            src={embedUrl}
+            title={title}
+            class="absolute top-0 left-0 w-full h-full border-0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen
+        ></iframe>
+    </div>
+    <div class="video-caption mt-5 flex items-center justify-center gap-3 font-sans text-sm font-semibold text-slate-500 opacity-80 transition-all duration-300 group-hover:opacity-100 group-hover:text-brand-500">
+        <span class="pulse-icon relative w-2 h-2 bg-brand-500 rounded-full"></span>
+        {caption}
+    </div>
+</div>
+
+<style>
+    .pulse-icon::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: var(--color-brand-500);
+        border-radius: 50%;
+        animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+        0% {
+            transform: scale(1);
+            opacity: 0.8;
+        }
+        100% {
+            transform: scale(3);
+            opacity: 0;
+        }
+    }
+</style>

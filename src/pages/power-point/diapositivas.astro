@@ -1,0 +1,84 @@
+---
+import Layout from "@/Shared/layouts/Layout.astro";
+import ContentHeader from "@/Shared/components/ContentHeader.astro";
+---
+
+<Layout title="Manejo y Diseños de Diapositivas">
+    <article class="content-section">
+        <ContentHeader
+            title="Estructura de Diapositivas"
+            chapterNumber="04"
+        />
+
+        <div class="prose max-w-none text-slate-700 leading-relaxed space-y-10">
+            <section>
+                <p class="text-lg">
+                    Las diapositivas no son solo cuadros de texto; son contenedores estructurados. El uso de los <strong>Diseños (Layouts)</strong> correctos asegura que el contenido se adapte automáticamente cuando se cambia el tema o la plantilla de la presentación.
+                </p>
+                <p>
+                    Cada diapositiva se basa en un "Patrón de Diapositivas" (Slide Master), el cual define la posición de los logotipos, los números de página y los estilos de fuente globales. Modificar el patrón es la forma más eficiente de realizar cambios en toda la presentación simultáneamente.
+                </p>
+            </section>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-8 my-10">
+                <div class="p-8 bg-white border border-slate-200 rounded-3xl shadow-sm text-center group hover:border-orange-200 transition-all">
+                    <h4 class="font-bold text-slate-800 mb-2 uppercase tracking-widest text-[10px]">Insertar</h4>
+                    <p class="text-slate-600 text-xs">Ubicado en la pestaña Inicio. Permite elegir el diseño específico antes de crear la diapositiva.</p>
+                </div>
+                <div class="p-8 bg-white border border-slate-200 rounded-3xl shadow-sm text-center group hover:border-orange-200 transition-all">
+                    <h4 class="font-bold text-slate-800 mb-2 uppercase tracking-widest text-[10px]">Gestionar</h4>
+                    <p class="text-slate-600 text-xs">Mediante clic derecho en el panel de navegación puede duplicar diapositivas complejas para mantener el formato.</p>
+                </div>
+                <div class="p-8 bg-white border border-slate-200 rounded-3xl shadow-sm text-center group hover:border-orange-200 transition-all">
+                    <h4 class="font-bold text-slate-800 mb-2 uppercase tracking-widest text-[10px]">Organizar</h4>
+                    <p class="text-slate-600 text-xs">Las <strong>Secciones</strong> permiten agrupar diapositivas relacionadas, facilitando el manejo de archivos grandes.</p>
+                </div>
+            </div>
+
+            <section class="bg-slate-50 p-10 rounded-[2rem] border border-slate-100 shadow-inner">
+                <h3 class="text-xl font-bold text-slate-800 mb-8 text-center uppercase tracking-widest text-xs">Catálogo de Diseños Estándar</h3>
+                
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                    <div class="group">
+                        <div class="aspect-video bg-white rounded-xl border-2 border-slate-200 flex flex-col items-center justify-center gap-1 group-hover:border-orange-400 transition-all overflow-hidden p-2 shadow-sm">
+                            <div class="w-3/4 h-2 bg-slate-300 rounded-full"></div>
+                            <div class="w-1/2 h-1 bg-slate-200 rounded-full"></div>
+                        </div>
+                        <p class="text-center text-[10px] font-bold mt-3 text-slate-500 uppercase tracking-tighter">Título de Portada</p>
+                    </div>
+                    <div class="group">
+                        <div class="aspect-video bg-white rounded-xl border-2 border-slate-200 flex flex-col p-3 gap-2 group-hover:border-orange-400 transition-all overflow-hidden shadow-sm">
+                            <div class="w-full h-2 bg-slate-300 rounded-full"></div>
+                            <div class="flex-1 bg-slate-100 rounded-sm"></div>
+                        </div>
+                        <p class="text-center text-[10px] font-bold mt-3 text-slate-500 uppercase tracking-tighter">Título y Objetos</p>
+                    </div>
+                    <div class="group">
+                        <div class="aspect-video bg-white rounded-xl border-2 border-slate-200 flex p-2 gap-2 group-hover:border-orange-400 transition-all overflow-hidden shadow-sm">
+                            <div class="flex-1 bg-slate-100 rounded-sm"></div>
+                            <div class="flex-1 bg-slate-100 rounded-sm"></div>
+                        </div>
+                        <p class="text-center text-[10px] font-bold mt-3 text-slate-500 uppercase tracking-tighter">Comparación</p>
+                    </div>
+                    <div class="group">
+                        <div class="aspect-video bg-white rounded-xl border-2 border-slate-200 group-hover:border-orange-400 transition-all overflow-hidden shadow-sm">
+                        </div>
+                        <p class="text-center text-[10px] font-bold mt-3 text-slate-500 uppercase tracking-tighter">Diapositiva en Blanco</p>
+                    </div>
+                </div>
+                <p class="text-xs text-slate-400 mt-8 italic text-center leading-relaxed">
+                    Nota Técnica: El diseño "En Blanco" es ideal para composiciones personalizadas donde los marcadores predefinidos interfieren con la creatividad visual.
+                </p>
+            </section>
+
+            <div class="pt-10 flex justify-between items-center border-t border-slate-100 mt-16">
+                <a href="/power-point/creacion" class="text-slate-500 hover:text-orange-600 font-bold text-xs uppercase tracking-widest transition-colors">
+                    Atrás
+                </a>
+                <a href="/power-point/insercion" class="bg-orange-600 hover:bg-orange-700 text-white font-bold py-4 px-10 rounded-2xl transition-all shadow-lg hover:shadow-orange-200 uppercase tracking-widest text-xs">
+                    Siguiente Módulo
+                </a>
+            </div>
+        </div>
+    </article>
+</Layout>

@@ -1,0 +1,67 @@
+---
+import Layout from "@/Shared/layouts/Layout.astro";
+import ContentHeader from "@/Shared/components/ContentHeader.astro";
+---
+
+<Layout title="Exportación y Compartición">
+    <article class="content-section">
+        <ContentHeader
+            title="Finalización y Distribución"
+            chapterNumber="09"
+        />
+
+        <div class="prose max-w-none text-slate-700 leading-relaxed space-y-10">
+            <section>
+                <p class="text-lg">
+                    El proceso de creación termina con la distribución estratégica del contenido. PowerPoint ofrece múltiples formatos de exportación que se adaptan a diferentes necesidades, desde la impresión física hasta la publicación en plataformas de video.
+                </p>
+                <p>
+                    Seleccionar el formato adecuado garantiza que el receptor pueda visualizar el contenido con la calidad original y que los elementos multimedia (videos, audios y animaciones) se mantengan funcionales según el objetivo de la comunicación.
+                </p>
+            </section>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 my-10">
+                <div class="p-8 bg-white border border-slate-200 rounded-3xl shadow-sm">
+                    <h4 class="font-bold text-slate-800 mb-2 uppercase tracking-widest text-[10px]">Documento PDF</h4>
+                    <p class="text-xs text-slate-500 leading-relaxed">
+                        Es el formato ideal para la distribución por correo electrónico o impresión. Preserva la tipografía y la disposición de los elementos de forma exacta, aunque elimina las animaciones y las transiciones automáticas.
+                    </p>
+                </div>
+                <div class="p-8 bg-white border border-slate-200 rounded-3xl shadow-sm">
+                    <h4 class="font-bold text-slate-800 mb-2 uppercase tracking-widest text-[10px]">Video de Alta Definición</h4>
+                    <p class="text-xs text-slate-500 leading-relaxed">
+                        Permite convertir la presentación en un archivo MP4. PowerPoint renderiza todas las animaciones, transiciones y narraciones de voz grabadas, creando un contenido listo para YouTube o redes sociales.
+                    </p>
+                </div>
+                <div class="p-8 bg-white border border-slate-200 rounded-3xl shadow-sm">
+                    <h4 class="font-bold text-slate-800 mb-2 uppercase tracking-widest text-[10px]">Empaquetado para CD/USB</h4>
+                    <p class="text-xs text-slate-500 leading-relaxed">
+                        Esta función recopila todos los archivos vinculados (como videos externos) y los guarda en una sola carpeta junto con un visor gratuito de PowerPoint, asegurando la ejecución en equipos sin el software instalado.
+                    </p>
+                </div>
+                <div class="p-8 bg-white border border-slate-200 rounded-3xl shadow-sm">
+                    <h4 class="font-bold text-slate-800 mb-2 uppercase tracking-widest text-[10px]">Imágenes Individuales</h4>
+                    <p class="text-xs text-slate-500 leading-relaxed">
+                        Es posible exportar cada diapositiva como archivos independientes en formato JPG o PNG, útil para crear miniaturas de sitios web o publicaciones en blogs informativos.
+                    </p>
+                </div>
+            </div>
+
+            <section class="bg-orange-50 p-10 rounded-[2.5rem] border border-orange-100 my-10">
+                <h4 class="font-bold text-orange-900 text-center uppercase tracking-widest text-[10px] mb-6">Optimización de Tamaño</h4>
+                <p class="text-sm text-orange-800 leading-relaxed text-center max-w-3xl mx-auto m-0">
+                    Antes de compartir una presentación pesada, use la función <strong>Comprimir Medios</strong> en la pestaña Archivo. Esto reducirá la resolución de los videos y eliminará las partes recortadas de las imágenes, disminuyendo drásticamente el peso del archivo sin comprometer la calidad visual necesaria para proyecciones estándar.
+                </p>
+            </section>
+
+            <div class="pt-10 flex justify-between items-center border-t border-slate-100 mt-16">
+                <a href="/power-point/presentacion" class="text-slate-500 hover:text-orange-600 font-bold text-xs uppercase tracking-widest transition-colors">
+                    Atrás
+                </a>
+                <a href="/power-point/ejercicio-final" class="bg-orange-600 hover:bg-orange-700 text-white font-bold py-4 px-10 rounded-2xl transition-all shadow-lg hover:shadow-orange-200 uppercase tracking-widest text-xs">
+                    Siguiente Módulo
+                </a>
+            </div>
+        </div>
+    </article>
+</Layout>

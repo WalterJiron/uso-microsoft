@@ -1,0 +1,134 @@
+---
+import Layout from "@/Shared/layouts/Layout.astro";
+import ContentHeader from "@/Shared/components/ContentHeader.astro";
+import AnimationLab from "@/PowerPointUI/components/AnimationLab.astro";
+---
+
+<Layout title="Animaciones y Transiciones">
+    <article class="content-section">
+        <ContentHeader title="Dinamismo y Fluidez" chapterNumber="07" />
+
+        <div class="prose max-w-none text-slate-700 leading-relaxed space-y-10">
+            <section>
+                <p class="text-lg">
+                    El movimiento en PowerPoint tiene un propósito estratégico: <strong
+                        >dirigir la atención</strong
+                    > de la audiencia hacia un punto específico en el momento exacto.
+                    Un uso desmedido de efectos puede distraer y restar seriedad a
+                    la exposición, mientras que un uso sutil mejora la narrativa visual.
+                </p>
+                <p>
+                    Es vital distinguir entre dos tipos de efectos: las <strong
+                        >Transiciones</strong
+                    >, que gestionan el paso entre diapositivas completas, y las <strong
+                        >Animaciones</strong
+                    >, que controlan el comportamiento de objetos individuales
+                    (texto, imágenes o gráficos) dentro de una misma
+                    diapositiva.
+                </p>
+            </section>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10 my-10">
+                <div class="card p-8 border-t-8 border-orange-500 shadow-lg">
+                    <h4
+                        class="font-bold text-slate-800 mb-4 uppercase tracking-widest text-xs"
+                    >
+                        Gestión de Transiciones
+                    </h4>
+                    <p class="text-sm text-slate-600 mb-6 leading-relaxed">
+                        Controlan el ritmo de la presentación. Se recomienda el
+                        uso de efectos cinemáticos suaves como <strong
+                            >Transformación (Morph)</strong
+                        >, que analiza los cambios entre diapositivas y crea un
+                        movimiento fluido de los objetos compartidos.
+                    </p>
+                    <ul
+                        class="text-xs space-y-3 text-slate-500 list-none p-0 m-0"
+                    >
+                        <li class="flex items-center gap-3">
+                            <span class="w-1.5 h-1.5 bg-orange-500 rounded-full"
+                            ></span>
+                            <strong>Recomendadas:</strong> Desvanecer, Empujar, Barrido.
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <span class="w-1.5 h-1.5 bg-slate-300 rounded-full"
+                            ></span>
+                            <strong>Evitar:</strong> Origami, Viento, Fractura (generan
+                            fatiga visual).
+                        </li>
+                    </ul>
+                </div>
+                <div class="card p-8 border-t-8 border-amber-500 shadow-lg">
+                    <h4
+                        class="font-bold text-slate-800 mb-4 uppercase tracking-widest text-xs"
+                    >
+                        Tipos de Animación
+                    </h4>
+                    <p class="text-sm text-slate-600 mb-6 leading-relaxed">
+                        Existen cuatro categorías principales: <strong
+                            >Entrada</strong
+                        > (aparición), <strong>Énfasis</strong> (resaltado), <strong
+                            >Salida</strong
+                        > (desaparición) y <strong>Trayectorias</strong> (movimiento
+                        personalizado por el lienzo).
+                    </p>
+                    <ul
+                        class="text-xs space-y-3 text-slate-500 list-none p-0 m-0"
+                    >
+                        <li class="flex items-center gap-3">
+                            <span class="w-1.5 h-1.5 bg-amber-500 rounded-full"
+                            ></span>
+                            <strong>Uso Ideal:</strong> Mostrar puntos de una lista
+                            secuencialmente.
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <span class="w-1.5 h-1.5 bg-slate-300 rounded-full"
+                            ></span>
+                            <strong>Regla de Oro:</strong> Menos es más; el movimiento
+                            debe ser funcional.
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <AnimationLab />
+
+            <section
+                class="bg-slate-50 p-10 rounded-[2.5rem] border border-slate-200"
+            >
+                <h4
+                    class="font-bold text-slate-800 text-center uppercase tracking-widest text-xs mb-6"
+                >
+                    El Panel de Animación
+                </h4>
+                <p
+                    class="text-sm text-slate-600 leading-relaxed text-center max-w-3xl mx-auto m-0"
+                >
+                    Para presentaciones complejas, el <strong
+                        >Panel de Animación</strong
+                    > es una herramienta indispensable. Permite gestionar el orden
+                    de ejecución, la duración exacta de cada efecto y los desencadenadores
+                    (triggers), asegurando que los elementos aparezcan sincronizados
+                    con el discurso del orador sin necesidad de clics manuales constantes.
+                </p>
+            </section>
+
+            <div
+                class="pt-10 flex justify-between items-center border-t border-slate-100 mt-16"
+            >
+                <a
+                    href="/power-point/diseno-formato"
+                    class="text-slate-500 hover:text-orange-600 font-bold text-xs uppercase tracking-widest transition-colors"
+                >
+                    Atrás
+                </a>
+                <a
+                    href="/power-point/presentacion"
+                    class="bg-orange-600 hover:bg-orange-700 text-white font-bold py-4 px-10 rounded-2xl transition-all shadow-lg hover:shadow-orange-200 uppercase tracking-widest text-xs"
+                >
+                    Siguiente Módulo
+                </a>
+            </div>
+        </div>
+    </article>
+</Layout>

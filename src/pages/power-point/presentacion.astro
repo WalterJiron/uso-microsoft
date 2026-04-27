@@ -1,0 +1,140 @@
+---
+import Layout from "@/Shared/layouts/Layout.astro";
+import ContentHeader from "@/Shared/components/ContentHeader.astro";
+---
+
+<Layout title="Presentación con Público">
+    <article class="content-section max-w-4xl mx-auto px-4 sm:px-6 py-8">
+        <ContentHeader
+            title="Exposición y Puesta en Escena"
+            chapterNumber="08"
+        />
+
+        <div class="prose prose-slate max-w-none leading-relaxed space-y-12">
+            <section class="space-y-4">
+                <p class="text-xl text-slate-700 leading-relaxed">
+                    La fase de exposición es el momento donde el diseño y la
+                    técnica se encuentran con la oratoria. PowerPoint ofrece
+                    herramientas avanzadas para que el presentador mantenga el
+                    control total del flujo de información sin perder el
+                    contacto visual con su audiencia.
+                </p>
+                <p class="text-slate-600">
+                    El dominio de la <strong class="text-orange-600"
+                        >Vista del Moderador</strong
+                    > y el uso de herramientas de anotación en tiempo real permiten
+                    transformar una exposición unidireccional en una experiencia interactiva
+                    y profesional.
+                </p>
+            </section>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 my-8">
+                <div
+                    class="group bg-white p-8 rounded-2xl border border-slate-200 shadow-md hover:shadow-xl transition-all duration-300"
+                >
+                    <h4
+                        class="font-bold text-orange-600 mb-3 uppercase tracking-wider text-xs"
+                    >
+                        Vista del Moderador
+                    </h4>
+                    <p class="text-sm leading-relaxed text-slate-600">
+                        Al conectar un segundo monitor o proyector, esta vista
+                        le permite ver sus notas, la diapositiva actual, la
+                        siguiente y un cronómetro, mientras la audiencia solo ve
+                        la diapositiva limpia. Es su centro de control privado.
+                    </p>
+                </div>
+                <div
+                    class="group bg-white p-8 rounded-2xl border border-slate-200 shadow-md hover:shadow-xl transition-all duration-300"
+                >
+                    <h4
+                        class="font-bold text-orange-600 mb-3 uppercase tracking-wider text-xs"
+                    >
+                        Herramientas de Anotación
+                    </h4>
+                    <p class="text-sm leading-relaxed text-slate-600">
+                        Durante la presentación, puede usar el <strong
+                            >Puntero Láser</strong
+                        > virtual, la <strong>Pluma</strong> o el <strong
+                            >Resaltador</strong
+                        > para marcar datos importantes sobre la diapositiva proyectada
+                        sin modificar el archivo original.
+                    </p>
+                </div>
+            </div>
+
+            <section
+                class="bg-slate-900 rounded-2xl p-8 md:p-10 shadow-xl my-12"
+            >
+                <p class="text-2xl font-bold text-orange-400 mb-8">
+                    Preparación Técnica
+                </p>
+                <div class="space-y-6">
+                    <div
+                        class="flex gap-5 items-start border-b border-white/10 pb-6 last:border-0 last:pb-0"
+                    >
+                        <div
+                            class="w-8 h-8 bg-orange-500 rounded-full flex items-center justify-center font-bold text-sm text-white shrink-0"
+                        >
+                            1
+                        </div>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            <strong class="text-white"
+                                >Ensayar con intervalos:</strong
+                            > Use la función "Ensayar intervalos" para medir exactamente
+                            cuánto tiempo dedica a cada sección y ajustar su discurso
+                            al tiempo asignado.
+                        </p>
+                    </div>
+                    <div
+                        class="flex gap-5 items-start border-b border-white/10 pb-6 last:border-0 last:pb-0"
+                    >
+                        <div
+                            class="w-8 h-8 bg-orange-500 rounded-full flex items-center justify-center font-bold text-sm text-white shrink-0"
+                        >
+                            2
+                        </div>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            <strong class="text-white"
+                                >Comprobación de accesibilidad:</strong
+                            > Asegúrese de que sus diapositivas tengan suficiente
+                            contraste y texto alternativo para que sean inclusivas
+                            para personas con discapacidad visual.
+                        </p>
+                    </div>
+                    <div class="flex gap-5 items-start">
+                        <div
+                            class="w-8 h-8 bg-orange-500 rounded-full flex items-center justify-center font-bold text-sm text-white shrink-0"
+                        >
+                            3
+                        </div>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            <strong class="text-white"
+                                >Configuración de monitores:</strong
+                            > Practique el cambio entre duplicado y extensión de pantalla
+                            (Windows + P) para evitar contratiempos técnicos al conectar
+                            proyectores externos.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <div
+                class="pt-8 flex flex-wrap justify-between items-center gap-4 border-t border-slate-200 mt-12"
+            >
+                <a
+                    href="/power-point/animaciones"
+                    class="inline-flex items-center gap-2 text-slate-600 hover:text-orange-600 font-semibold text-sm transition-colors"
+                >
+                    Atrás
+                </a>
+                <a
+                    href="/power-point/exportacion"
+                    class="bg-orange-600 hover:bg-orange-700 text-white font-bold py-3 px-8 rounded-full transition-all shadow-md hover:shadow-lg flex items-center gap-2 text-sm uppercase tracking-wide"
+                >
+                    Siguiente Módulo
+                </a>
+            </div>
+        </div>
+    </article>
+</Layout>
