@@ -1,0 +1,27 @@
+---
+---
+<div id="checklist-done" class="hidden mt-8 bg-slate-50 border border-brand-200 rounded-2xl p-6 text-center">
+    <h3 class="font-display text-2xl font-bold text-brand-800 mb-2">¡Lista de verificacion completada!</h3>
+    <p class="text-slate-700">Tu documento cumple con todos los requisitos de la Checklist APA 7.
+        Ya esta listo para entregar.</p>
+</div>
+
+<script is:inline>
+    document.addEventListener('astro:page-load', () => {
+        window.updateChecklist = function () {
+            const allChecks = document.querySelectorAll('.apa-check');
+            const checkedCount = document.querySelectorAll('.apa-check:checked').length;
+            const total = allChecks.length;
+            const pct = total > 0 ? Math.round((checkedCount / total) * 100) : 0;
+            const bar = document.getElementById('checklist-bar');
+            const count = document.getElementById('checklist-count');
+            const done = document.getElementById('checklist-done');
+            if (bar) bar.style.width = pct + '%';
+            if (count) count.textContent = checkedCount + ' / ' + total + ' completados';
+            if (done) {
+                if (checkedCount === total && total > 0) done.classList.remove('hidden');
+                else done.classList.add('hidden');
+            }
+        };
+    });
+</script>

@@ -1,0 +1,132 @@
+---
+---
+<div class="space-y-6">
+    <!-- FORMATO GENERAL -->
+    <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="bg-slate-50 border-b border-slate-200 px-6 py-4 flex items-center gap-3">
+            <span class="bg-brand-100 text-brand-700 p-1.5 rounded-lg">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+            </span>
+            <h3 class="font-display font-bold text-lg text-slate-800">Formato General del Documento</h3>
+        </div>
+        <div class="divide-y divide-slate-100">
+            <label class="checklist-item flex items-start gap-3 px-5 py-3 hover:bg-indigo-50 cursor-pointer transition"><input type="checkbox" class="apa-check mt-1 accent-indigo-600 w-4 h-4 shrink-0" onchange="updateChecklist()"><span class="text-sm text-slate-700">Márgenes de
+                    <strong>2.54 cm</strong> en los cuatro lados (Disposición > Márgenes
+                    personalizados)</span></label>
+            <label class="checklist-item flex items-start gap-3 px-5 py-3 hover:bg-indigo-50 cursor-pointer transition"><input type="checkbox" class="apa-check mt-1 accent-indigo-600 w-4 h-4 shrink-0" onchange="updateChecklist()"><span class="text-sm text-slate-700">Papel tamaño
+                    <strong>Carta</strong> (21.59 × 27.94 cm)</span></label>
+            <label class="checklist-item flex items-start gap-3 px-5 py-3 hover:bg-indigo-50 cursor-pointer transition"><input type="checkbox" class="apa-check mt-1 accent-indigo-600 w-4 h-4 shrink-0" onchange="updateChecklist()"><span class="text-sm text-slate-700">Fuente
+                    aceptada por APA: <strong>Times New Roman 12pt</strong>, Aptos 12pt, Calibri
+                    11pt, Arial 11pt o Georgia 11pt</span></label>
+            <label class="checklist-item flex items-start gap-3 px-5 py-3 hover:bg-indigo-50 cursor-pointer transition"><input type="checkbox" class="apa-check mt-1 accent-indigo-600 w-4 h-4 shrink-0" onchange="updateChecklist()"><span class="text-sm text-slate-700"><strong>Interlineado doble (2.0)</strong> en todo
+                    el manuscrito, sin espacio adicional entre párrafos</span></label>
+            <label class="checklist-item flex items-start gap-3 px-5 py-3 hover:bg-indigo-50 cursor-pointer transition"><input type="checkbox" class="apa-check mt-1 accent-indigo-600 w-4 h-4 shrink-0" onchange="updateChecklist()"><span class="text-sm text-slate-700"><strong>Sangría de 1.27 cm</strong> en la primera
+                    línea de cada párrafo (usando Tab, no espacios)</span></label>
+            <label class="checklist-item flex items-start gap-3 px-5 py-3 hover:bg-indigo-50 cursor-pointer transition"><input type="checkbox" class="apa-check mt-1 accent-indigo-600 w-4 h-4 shrink-0" onchange="updateChecklist()"><span class="text-sm text-slate-700">Texto
+                    <strong>alineado a la izquierda</strong> (sin justificar)</span></label>
+        </div>
+    </div>
+
+    <!-- PORTADA -->
+    <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="bg-slate-50 border-b border-slate-200 px-6 py-4 flex items-center gap-3">
+            <span class="bg-amber-100 text-amber-700 p-1.5 rounded-lg">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-5m-4 0V5a2 2 0 114 0v1m-4 0a2 2 0 104 0m-5 8a2 2 0 100-4 2 2 0 000 4zm0 0c1.306 0 2.417.835 2.83 2M9 14a3.001 3.001 0 00-2.83 2M15 11h3m-3 4h2"></path></svg>
+            </span>
+            <h3 class="font-display font-bold text-lg text-slate-800">Portada</h3>
+        </div>
+        <div class="divide-y divide-slate-100">
+            <label class="checklist-item flex items-start gap-3 px-5 py-3 hover:bg-amber-50 cursor-pointer transition"><input type="checkbox" class="apa-check mt-1 accent-amber-500 w-4 h-4 shrink-0" onchange="updateChecklist()"><span class="text-sm text-slate-700"><strong>Número
+                        de página</strong> en la esquina superior derecha (desde la portada = pág.
+                    1)</span></label>
+            <label class="checklist-item flex items-start gap-3 px-5 py-3 hover:bg-amber-50 cursor-pointer transition"><input type="checkbox" class="apa-check mt-1 accent-amber-500 w-4 h-4 shrink-0" onchange="updateChecklist()"><span class="text-sm text-slate-700"><strong>Título
+                        en negrita y centrado</strong>, en la mitad superior de la
+                    página</span></label>
+            <label class="checklist-item flex items-start gap-3 px-5 py-3 hover:bg-amber-50 cursor-pointer transition"><input type="checkbox" class="apa-check mt-1 accent-amber-500 w-4 h-4 shrink-0" onchange="updateChecklist()"><span class="text-sm text-slate-700">Nombre
+                    completo del autor, institución, nombre del curso, docente y
+                    fecha</span></label>
+            <label class="checklist-item flex items-start gap-3 px-5 py-3 hover:bg-amber-50 cursor-pointer transition"><input type="checkbox" class="apa-check mt-1 accent-amber-500 w-4 h-4 shrink-0" onchange="updateChecklist()"><span class="text-sm text-slate-700"><strong>Sin
+                        "Running head"</strong> en documentos estudiantiles (solo en publicaciones
+                    profesionales)</span></label>
+        </div>
+    </div>
+
+    <!-- CITAS EN TEXTO -->
+    <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="bg-slate-50 border-b border-slate-200 px-6 py-4 flex items-center gap-3">
+            <span class="bg-indigo-100 text-indigo-700 p-1.5 rounded-lg">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path></svg>
+            </span>
+            <h3 class="font-display font-bold text-lg text-slate-800">Citas en el Texto</h3>
+        </div>
+        <div class="divide-y divide-slate-100">
+            <label class="checklist-item flex items-start gap-3 px-5 py-3 hover:bg-indigo-50 cursor-pointer transition"><input type="checkbox" class="apa-check mt-1 accent-indigo-600 w-4 h-4 shrink-0" onchange="updateChecklist()"><span class="text-sm text-slate-700">Citas cortas
+                    (&lt;40 palabras) entre <strong>comillas dobles</strong> con (Autor, año, p. XX)
+                    al final</span></label>
+            <label class="checklist-item flex items-start gap-3 px-5 py-3 hover:bg-indigo-50 cursor-pointer transition"><input type="checkbox" class="apa-check mt-1 accent-indigo-600 w-4 h-4 shrink-0" onchange="updateChecklist()"><span class="text-sm text-slate-700">Citas largas
+                    (≥40 palabras) en <strong>bloque independiente</strong> con sangría 1.27 cm, sin
+                    comillas, punto antes del paréntesis</span></label>
+            <label class="checklist-item flex items-start gap-3 px-5 py-3 hover:bg-indigo-50 cursor-pointer transition"><input type="checkbox" class="apa-check mt-1 accent-indigo-600 w-4 h-4 shrink-0" onchange="updateChecklist()"><span class="text-sm text-slate-700">Obras con 3+
+                    autores usan <strong>et al.</strong> desde la primera cita</span></label>
+            <label class="checklist-item flex items-start gap-3 px-5 py-3 hover:bg-indigo-50 cursor-pointer transition"><input type="checkbox" class="apa-check mt-1 accent-indigo-600 w-4 h-4 shrink-0" onchange="updateChecklist()"><span class="text-sm text-slate-700">Toda cita en
+                    texto tiene su <strong>referencia correspondiente</strong> en la lista
+                    final</span></label>
+            <label class="checklist-item flex items-start gap-3 px-5 py-3 hover:bg-indigo-50 cursor-pointer transition"><input type="checkbox" class="apa-check mt-1 accent-indigo-600 w-4 h-4 shrink-0" onchange="updateChecklist()"><span class="text-sm text-slate-700">Se usan los
+                    <strong>títulos APA</strong> (Niveles 1-5) correctamente según la jerarquía del
+                    documento</span></label>
+        </div>
+    </div>
+
+    <!-- LISTA DE REFERENCIAS -->
+    <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="bg-slate-50 border-b border-slate-200 px-6 py-4 flex items-center gap-3">
+            <span class="bg-emerald-100 text-emerald-700 p-1.5 rounded-lg">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+            </span>
+            <h3 class="font-display font-bold text-lg text-slate-800">Lista de Referencias</h3>
+        </div>
+        <div class="divide-y divide-slate-100">
+            <label class="checklist-item flex items-start gap-3 px-5 py-3 hover:bg-emerald-50 cursor-pointer transition"><input type="checkbox" class="apa-check mt-1 accent-emerald-600 w-4 h-4 shrink-0" onchange="updateChecklist()"><span class="text-sm text-slate-700">La lista
+                    empieza en <strong>página nueva</strong> con el título "Referencias" centrado y
+                    en negrita</span></label>
+            <label class="checklist-item flex items-start gap-3 px-5 py-3 hover:bg-emerald-50 cursor-pointer transition"><input type="checkbox" class="apa-check mt-1 accent-emerald-600 w-4 h-4 shrink-0" onchange="updateChecklist()"><span class="text-sm text-slate-700">Formato de
+                    <strong>sangría francesa</strong> (1.27 cm hacia adentro desde la segunda
+                    línea)</span></label>
+            <label class="checklist-item flex items-start gap-3 px-5 py-3 hover:bg-emerald-50 cursor-pointer transition"><input type="checkbox" class="apa-check mt-1 accent-emerald-600 w-4 h-4 shrink-0" onchange="updateChecklist()"><span class="text-sm text-slate-700">Lista en
+                    <strong>orden alfabético</strong> por apellido del primer autor</span></label>
+            <label class="checklist-item flex items-start gap-3 px-5 py-3 hover:bg-emerald-50 cursor-pointer transition"><input type="checkbox" class="apa-check mt-1 accent-emerald-600 w-4 h-4 shrink-0" onchange="updateChecklist()"><span class="text-sm text-slate-700"><strong>DOI o
+                        URL</strong> incluido cuando está disponible (sin "Recuperado de" en APA
+                    7)</span></label>
+            <label class="checklist-item flex items-start gap-3 px-5 py-3 hover:bg-emerald-50 cursor-pointer transition"><input type="checkbox" class="apa-check mt-1 accent-emerald-600 w-4 h-4 shrink-0" onchange="updateChecklist()"><span class="text-sm text-slate-700"><strong>Sin
+                        ciudad editorial</strong> en las referencias bibliográficas (eliminado en
+                    APA 7)</span></label>
+            <label class="checklist-item flex items-start gap-3 px-5 py-3 hover:bg-emerald-50 cursor-pointer transition"><input type="checkbox" class="apa-check mt-1 accent-emerald-600 w-4 h-4 shrink-0" onchange="updateChecklist()"><span class="text-sm text-slate-700">Todas las
+                    referencias tienen su <strong>cita correspondiente</strong> en el cuerpo del
+                    texto</span></label>
+        </div>
+    </div>
+
+    <!-- TABLAS Y FIGURAS -->
+    <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="bg-slate-50 border-b border-slate-200 px-6 py-4 flex items-center gap-3">
+            <span class="bg-sky-100 text-sky-700 p-1.5 rounded-lg">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+            </span>
+            <h3 class="font-display font-bold text-lg text-slate-800">Tablas y Figuras</h3>
+        </div>
+        <div class="divide-y divide-slate-100">
+            <label class="checklist-item flex items-start gap-3 px-5 py-3 hover:bg-brand-50 cursor-pointer transition"><input type="checkbox" class="apa-check mt-1 accent-violet-600 w-4 h-4 shrink-0" onchange="updateChecklist()"><span class="text-sm text-slate-700">Tablas con
+                    <strong>número y título</strong> en negrita encima (Tabla 1 / <em>Título
+                        descriptivo</em>)</span></label>
+            <label class="checklist-item flex items-start gap-3 px-5 py-3 hover:bg-brand-50 cursor-pointer transition"><input type="checkbox" class="apa-check mt-1 accent-violet-600 w-4 h-4 shrink-0" onchange="updateChecklist()"><span class="text-sm text-slate-700">Tablas
+                    <strong>sin líneas verticales</strong>, solo bordes horizontal superior,
+                    inferior del encabezado e inferior de la tabla</span></label>
+            <label class="checklist-item flex items-start gap-3 px-5 py-3 hover:bg-brand-50 cursor-pointer transition"><input type="checkbox" class="apa-check mt-1 accent-violet-600 w-4 h-4 shrink-0" onchange="updateChecklist()"><span class="text-sm text-slate-700">Figuras con
+                    número y título descriptivo <strong>debajo</strong> de la imagen (en
+                    cursiva)</span></label>
+            <label class="checklist-item flex items-start gap-3 px-5 py-3 hover:bg-brand-50 cursor-pointer transition"><input type="checkbox" class="apa-check mt-1 accent-violet-600 w-4 h-4 shrink-0" onchange="updateChecklist()"><span class="text-sm text-slate-700">Todas las
+                    tablas y figuras incluyen una <strong>nota explicativa</strong> cuando es
+                    necesario</span></label>
+        </div>
+    </div>
+</div>

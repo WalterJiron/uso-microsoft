@@ -1,0 +1,36 @@
+---
+import Layout from '../../Shared/layouts/Layout.astro';
+import ApaSimulator from '../../ApaRules/components/ApaSimulator.astro';
+import ApaComparisonTable from '../../ApaRules/components/ApaComparisonTable.astro';
+import ApaTitleHierarchy from '../../ApaRules/components/ApaTitleHierarchy.astro';
+import ApaCitations from '../../ApaRules/components/ApaCitations.astro';
+import ApaFontsTable from '../../ApaRules/components/ApaFontsTable.astro';
+import ApaCoverExamples from '../../ApaRules/components/ApaCoverExamples.astro';
+import ApaReferenceTypes from '../../ApaRules/components/ApaReferenceTypes.astro';
+import ApaSpecialCases from '../../ApaRules/components/ApaSpecialCases.astro';
+---
+<Layout title="Normas APA 7 en Word">
+    <article id="sec-7" class="content-section">
+        <header class="mb-10 pb-6" style="border-bottom:1px solid #e7e5e4;">
+            <p style="font-size:0.7rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color: var(--accent);margin-bottom:0.5rem;" class="font-display text-accent text-sm">
+                Capitulo 07 - Aplicacion Normativa</p>
+            <h2 style="font-size:3.5rem;font-weight:500;line-height:1.1;" class="font-display text-slate-800">
+                Aplicando Normas APA 7ª Edicion en Microsoft Word</h2>
+        </header>
+        <p class="text-lg text-slate-700 mb-6">Las normas APA no son meras reglas estéticas; son un
+            <strong>sistema de comunicación diseñado para maximizar la precisión y la claridad</strong> en
+            la difusión del conocimiento científico. La séptima edición introdujo cambios significativos
+            orientados a la inclusión y la adaptación a los entornos digitales.
+        </p>
+
+        <ApaSimulator />
+        <ApaComparisonTable />
+        <ApaTitleHierarchy />
+        <ApaCitations />
+        <ApaFontsTable />
+        <ApaCoverExamples />
+        <ApaReferenceTypes />
+        <ApaSpecialCases />
+        
+    </article>
+</Layout>

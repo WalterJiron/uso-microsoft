@@ -1,0 +1,71 @@
+---
+---
+<div class="bg-slate-100 p-6 rounded-xl shadow-inner mb-8">
+    <h3 class="font-display text-center font-bold text-slate-600 mb-4 uppercase tracking-wide text-xs">Esquema
+        Interactivo de la Interfaz</h3>
+    <div class="flex flex-col border-2 border-slate-300 rounded-lg overflow-hidden bg-white shadow-lg font-sans">
+        <div class="bg-blue-800 text-white p-2.5 flex justify-between items-center text-xs">
+            <div class="flex space-x-2 items-center cursor-pointer hover:bg-brand-700 p-1.5 rounded transition sim-hotspot" onclick="showUIInfo('qam')">Guardar</div>
+            <div class="font-semibold text-center flex-1 cursor-pointer hover:bg-brand-700 p-1.5 rounded transition sim-hotspot" onclick="showUIInfo('title')">Documento1 - Word</div>
+            <div class="flex space-x-2 cursor-pointer hover:bg-brand-700 p-1.5 rounded transition sim-hotspot" onclick="showUIInfo('window')">X</div>
+        </div>
+        <div class="bg-slate-50 border-b border-slate-300 flex space-x-4 px-3 py-2 text-sm text-slate-700">
+            <span class="cursor-pointer hover:text-blue-600 font-semibold border-b-2 border-blue-600 sim-hotspot" onclick="showUIInfo('tabs')">Inicio</span>
+            <span class="cursor-pointer hover:text-blue-600 sim-hotspot" onclick="showUIInfo('tabs')">Insertar</span>
+            <span class="cursor-pointer hover:text-blue-600 sim-hotspot" onclick="showUIInfo('tabs')">Disposición</span>
+            <span class="cursor-pointer hover:text-blue-600 sim-hotspot" onclick="showUIInfo('tabs')">Referencias</span>
+        </div>
+        <div class="bg-slate-100 p-3 flex space-x-6 border-b border-slate-300 text-xs text-slate-600 cursor-pointer hover:bg-slate-200 transition sim-hotspot" onclick="showUIInfo('ribbon')">
+            <div class="flex flex-col items-center"><span class="text-xl font-bold font-serif">𝐍</span><span>Fuente</span></div>
+            <div class="flex flex-col items-center"><span class="text-xl">¶</span><span>Párrafo</span></div>
+            <div class="flex flex-col items-center">
+                <div class="bg-white border text-blue-600 px-2 py-1 rounded font-serif">AaBbCc</div>
+                <span>Estilos</span>
+            </div>
+        </div>
+        <div class="bg-slate-200 h-64 p-4 flex justify-center overflow-hidden cursor-pointer sim-hotspot relative group" onclick="showUIInfo('workspace')">
+            <div class="bg-white w-3/4 h-full shadow-md p-4 transition relative rounded-sm">
+                <div class="w-0.5 h-5 bg-blue-600 animate-pulse absolute top-4 left-4"></div>
+                <div class="absolute inset-0 bg-blue-500/8 opacity-0 group-hover:opacity-100 transition flex items-center justify-center rounded-sm">
+                    <span class="bg-white px-3 py-1.5 rounded-lg shadow text-brand-800 font-bold text-sm">
+                        Area de Trabajo</span>
+                </div>
+            </div>
+        </div>
+        <div class="bg-slate-100 text-slate-500 text-xs p-2 px-4 flex justify-between cursor-pointer hover:bg-slate-200 transition sim-hotspot" onclick="showUIInfo('status')">
+            <span>Página 1 de 1 | 0 palabras | Español</span>
+            <span class="flex items-center space-x-2">Vista | <input type="range" class="w-14" value="100"> 100%</span>
+        </div>
+    </div>
+    <div id="ui-info-panel" class="mt-4 bg-white p-5 border-l-4 border-amber-500 rounded-lg shadow-sm min-h-[100px] transition-all">
+        <p class="text-slate-500 italic"> Haz clic en los elementos del esquema superior para
+            conocer sus funciones detalladas.</p>
+    </div>
+</div>
+
+<script is:inline>
+    document.addEventListener('astro:page-load', () => {
+        window.showUIInfo = function(section) {
+            const panel = document.getElementById('ui-info-panel');
+            if (!panel) return;
+            const info = {
+                'qam': '<h4 class="font-display font-bold text-brand-700">Barra de Acceso Rápido</h4><p class="text-sm mt-1">Permite acceso inmediato a comandos frecuentes como Guardar, Deshacer y Rehacer. Es personalizable.</p>',
+                'tabs': '<h4 class="font-display font-bold text-brand-700">Pestañas de la Cinta</h4><p class="text-sm mt-1">Organizan las herramientas por categorías lógicas (Inicio, Insertar, Referencias).</p>',
+                'ribbon': '<h4 class="font-display font-bold text-brand-700">Cinta de Opciones (Ribbon)</h4><p class="text-sm mt-1">El centro de comando principal. Agrupa herramientas visuales para aplicar formato y estructurar el documento.</p>',
+                'workspace': '<h4 class="font-display font-bold text-brand-700">Área de Trabajo</h4><p class="text-sm mt-1">El lienzo WYSIWYG donde se visualiza el documento exactamente como se imprimirá.</p>',
+                'status': '<h4 class="font-display font-bold text-brand-700">Barra de Estado</h4><p class="text-sm mt-1">Muestra metadatos en tiempo real: conteo de palabras, idioma y controles de zoom.</p>',
+                'title': '<h4 class="font-display font-bold text-brand-700">Barra de Título</h4><p class="text-sm mt-1">Muestra el nombre del documento actual y la aplicación, además de acceso a la búsqueda global.</p>',
+                'window': '<h4 class="font-display font-bold text-brand-700">Controles de Ventana</h4><p class="text-sm mt-1">Minimizar, maximizar y cerrar la aplicación.</p>'
+            };
+            panel.style.opacity = '0';
+            setTimeout(() => {
+                panel.innerHTML = info[section] || '';
+                panel.style.opacity = '1';
+            }, 150);
+            document.querySelectorAll('.sim-hotspot').forEach(el => el.classList.remove('active-spot'));
+            if(event && event.currentTarget) {
+                event.currentTarget.classList.add('active-spot');
+            }
+        };
+    });
+</script>

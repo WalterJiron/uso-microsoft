@@ -1,0 +1,54 @@
+---
+---
+<div class="bg-slate-50 p-6 sm:p-8 rounded-xl shadow-inner mb-10 flex flex-col lg:flex-row items-center gap-8 border border-slate-200">
+    <div class="flex-1 w-full">
+        <h3 class="font-display text-xl font-bold text-center mb-4 text-brand-900">Simulador de Pagina APA 7
+        </h3>
+        <p class="text-center text-sm text-slate-500 mb-4 italic">Haz clic en las áreas resaltadas
+            para ver la regla correspondiente.</p>
+        <div class="page-simulator p-4 flex flex-col justify-between" id="sim-page">
+            <div class="sim-hotspot flex items-center justify-center text-brand-600 font-bold text-xs h-full rounded-lg" onclick="updateApaRule('margins', this)" style="padding:8%;border:2px dashed #7c3aed;background:rgba(124,58,237,0.04);">
+                Margenes 2.54 cm</div>
+            <div class="flex justify-end mb-2 sim-hotspot p-1 rounded" onclick="updateApaRule('header', this)"><span class="text-xs text-slate-400 font-serif">1</span></div>
+            <div class="text-center mb-6 sim-hotspot p-2 rounded" onclick="updateApaRule('title', this)">
+                <div class="font-serif font-bold text-slate-800 text-sm">Título Centrado en Negrita
+                </div>
+            </div>
+            <div class="flex-1 sim-hotspot p-2 rounded space-y-3" onclick="updateApaRule('text', this)">
+                <div>
+                    <div class="h-2 bg-slate-300 rounded mb-3 w-11/12 ml-[8%]"></div>
+                    <div class="h-2 bg-slate-200 rounded mb-3"></div>
+                    <div class="h-2 bg-slate-200 rounded mb-3 w-3/4"></div>
+                </div>
+                <div>
+                    <div class="h-2 bg-slate-300 rounded mb-3 w-11/12 ml-[8%]"></div>
+                    <div class="h-2 bg-slate-200 rounded mb-3"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="flex-1 bg-white p-6 rounded-lg shadow-md border-l-4 border-brand-600 min-h-[280px] flex flex-col justify-center" id="apa-rule-content">
+        <h4 class="font-display text-2xl font-bold text-brand-800 mb-3">El Estandar de Oro</h4>
+        <p class="text-slate-600 text-lg">Interactúa con el documento simulado para revelar cómo
+            configurar Word según los estándares de la 7ª edición de APA.</p>
+    </div>
+</div>
+
+<script is:inline>
+    document.addEventListener('astro:page-load', () => {
+        const apaRules = {
+            'margins': { title: 'Márgenes APA 7', text: '<p>La 7ª edición exige <strong>1 pulgada (2.54 cm)</strong> en los cuatro lados.</p>' },
+            'header': { title: 'Encabezado', text: '<p>Solo se requiere el <strong>número de página</strong> en la esquina superior derecha.</p>' },
+            'title': { title: 'Título', text: '<p>El título del documento va <strong>centrado y en Negrita</strong>.</p>' },
+            'text': { title: 'Párrafos', text: '<p>Interlineado doble. Sangría de 1.27 cm en la primera línea.</p>' }
+        };
+        window.updateApaRule = function (key, element) {
+            const panel = document.getElementById('apa-rule-content');
+            const data = apaRules[key];
+            if (!data || !panel) return;
+            panel.innerHTML = `<h4 class="font-display text-2xl font-bold text-brand-800 mb-3">${data.title}</h4><div class="text-slate-600 text-lg leading-relaxed">${data.text}</div>`;
+            document.querySelectorAll('#sim-page .sim-hotspot').forEach(el => el.classList.remove('active-spot'));
+            if (element) element.classList.add('active-spot');
+        };
+    });
+</script>

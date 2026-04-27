@@ -1,0 +1,60 @@
+---
+import Layout from '../../Shared/layouts/Layout.astro';
+---
+<Layout title="Importancia Estrategica">
+    <article id="sec-8" class="content-section">
+                    <header class="mb-10 pb-6" style="border-bottom:1px solid #e7e5e4;">
+                        <p style="font-size:0.7rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color: var(--accent);margin-bottom:0.5rem;" class="font-display text-accent text-sm">
+                            Capitulo 08</p>
+                        <h2 style="font-size:3.5rem;font-weight:500;line-height:1.1;" class="font-display text-slate-800">
+                            Importancia Estrategica del Dominio Tecnico</h2>
+                    </header>
+                    <p class="text-lg text-slate-700 mb-6">El aprendizaje profundo de Microsoft Word no debe verse como
+                        un fin en sí mismo, sino como un medio para potenciar la producción intelectual. La
+                        alfabetización digital es la llave que permite participar plenamente en la sociedad del siglo
+                        XXI.</p>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-10">
+                        <div class="card p-5 text-center">
+                            <h4 class="font-display font-bold text-brand-900 mb-2 mt-2">Claridad Cognitiva</h4>
+                            <p class="text-sm text-slate-600">Un formato uniforme evita distracciones, concentrando al
+                                lector en el argumento científico.</p>
+                        </div>
+                        <div class="card p-5 text-center">
+                            <h4 class="font-display font-bold text-brand-900 mb-2 mt-2">Etica e Integridad</h4>
+                            <p class="text-sm text-slate-600">Las citas automatizadas protegen contra el plagio
+                                accidental, honrando la propiedad intelectual.</p>
+                        </div>
+                        <div class="card p-5 text-center">
+                            <h4 class="font-display font-bold text-brand-900 mb-2 mt-2">Eficiencia Operativa</h4>
+                            <p class="text-sm text-slate-600">Estilos y referencias automáticas ahorran decenas de horas
+                                en correcciones de formato.</p>
+                        </div>
+                    </div>
+                    <h3 class="text-3xl font-display text-slate-800 mb-4 text-center">Errores de Formato APA Mas Comunes
+                    </h3>
+                    <p class="text-center text-slate-600 mb-6 max-w-2xl mx-auto">La mayoría de los rechazos iniciales de
+                        documentos académicos se deben a errores de formato. El siguiente gráfico ilustra los errores
+                        más frecuentes que Word puede prevenir.</p>
+                    <div class="chart-wrapper">
+                        <canvas id="apaErrorChart" aria-label="Gráfico de distribución de errores APA comunes" role="img"></canvas>
+                    </div>
+                    <p class="text-xs text-center text-slate-500 mt-3">Datos simulados con fines ilustrativos basados en
+                        observaciones académicas frecuentes.</p>
+                </article>
+    
+<script is:inline>
+    document.addEventListener('astro:page-load', () => {
+        const ctx = document.getElementById('apaErrorChart');
+        if (!ctx) return;
+        new Chart(ctx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Márgenes/Sangrías incorrectas', 'Citas en texto mal formateadas', 'Lista de Referencias errónea', 'Tipografía variable', 'Falta de Títulos'],
+                datasets: [{ data: [25, 30, 20, 15, 10], backgroundColor: ['#3b82f6', '#f59e0b', '#10b981', '#6366f1', '#ef4444'], borderWidth: 2, borderColor: '#fff' }]
+            },
+            options: { responsive: true, maintainAspectRatio: false }
+        });
+    });
+</script>
+        
+</Layout>

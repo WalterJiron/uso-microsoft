@@ -1,0 +1,205 @@
+---
+import Layout from "../../Shared/layouts/Layout.astro";
+---
+
+<Layout title="Ejemplos Practicos">
+    <article id="sec-9" class="content-section">
+        <header class="mb-10 pb-6" style="border-bottom:1px solid #e7e5e4;">
+            <p
+                style="font-size:0.7rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color: var(--accent);margin-bottom:0.5rem;"
+                class="font-display text-accent text-sm"
+            >
+                Capitulo 09
+            </p>
+            <h2
+                style="font-size:3.5rem;font-weight:500;line-height:1.1;"
+                class="font-display text-slate-800"
+            >
+                Ejemplos Practicos: De la Teoria a la Ejecucion
+            </h2>
+        </header>
+        <p class="text-lg text-slate-700 mb-6">
+            La teoría se consolida mediante la práctica. A continuación, flujos
+            de trabajo paso a paso para las situaciones más comunes.
+        </p>
+        <div
+            class="bg-white shadow-md rounded-xl overflow-hidden border border-slate-200"
+        >
+            <div
+                class="flex flex-wrap border-b border-slate-200 bg-slate-50"
+                role="tablist"
+            >
+                <button
+                    class="tab-btn flex-1 min-w-[140px] py-4 px-6 text-sm font-bold text-brand-600 border-b-2 border-brand-600 hover:bg-slate-100 transition-colors"
+                    onclick="switchEjemploTab('tab-doc', this)"
+                    role="tab"
+                    aria-selected="true">1. Configurar Documento APA</button
+                >
+                <button
+                    class="tab-btn flex-1 min-w-[140px] py-4 px-6 text-sm font-bold text-slate-500 border-b-2 border-transparent hover:bg-slate-100 hover:text-slate-700 transition-colors"
+                    onclick="switchEjemploTab('tab-cita', this)"
+                    role="tab"
+                    aria-selected="false">2. Insertar Cita Textual</button
+                >
+                <button
+                    class="tab-btn flex-1 min-w-[140px] py-4 px-6 text-sm font-bold text-slate-500 border-b-2 border-transparent hover:bg-slate-100 hover:text-slate-700 transition-colors"
+                    onclick="switchEjemploTab('tab-tabla', this)"
+                    role="tab"
+                    aria-selected="false">3. Formato de Tabla APA</button
+                >
+            </div>
+            <div id="tab-doc" class="p-6 text-slate-700 tab-ejemplo block">
+                <h3 class="font-display font-bold text-xl mb-4">
+                    El Ritual Inicial (Configuración APA Base)
+                </h3>
+                <p class="mb-4">
+                    Al abrir un documento nuevo, <strong
+                        >antes de escribir una sola palabra</strong
+                    >, realice esta rutina:
+                </p>
+                <ol class="list-decimal pl-6 space-y-3">
+                    <li>
+                        <strong
+                            >Disposición > Márgenes > Márgenes personalizados.</strong
+                        > Ingrese <code class="bg-slate-100 px-1 rounded"
+                            >2.54 cm</code
+                        > en los cuatro lados.
+                    </li>
+                    <li>
+                        <strong>Inicio > Fuente:</strong> Seleccione <code
+                            class="bg-slate-100 px-1 rounded"
+                            >Times New Roman</code
+                        > o <code class="bg-slate-100 px-1 rounded">Aptos</code
+                        >, tamaño <code class="bg-slate-100 px-1 rounded"
+                            >12</code
+                        >.
+                    </li>
+                    <li>
+                        <strong>Inicio > Párrafo (flecha en esquina):</strong> Alineación
+                        Izquierda, Sangría especial Primera línea <code
+                            class="bg-slate-100 px-1 rounded">1.27 cm</code
+                        >, Interlineado <code class="bg-slate-100 px-1 rounded"
+                            >Doble</code
+                        >, Espaciado Anterior/Posterior <code
+                            class="bg-slate-100 px-1 rounded">0 pt</code
+                        >.
+                    </li>
+                    <li>Guarde el documento (<kbd>Ctrl+G</kbd>).</li>
+                </ol>
+            </div>
+            <div id="tab-cita" class="p-6 text-slate-700 tab-ejemplo hidden">
+                <h3 class="font-display font-bold text-xl mb-4">
+                    Citacion Textual Corta (&lt; 40 palabras)
+                </h3>
+                <div
+                    class="bg-slate-100 p-4 rounded-lg mb-4 font-serif italic border-l-4 border-slate-400"
+                >
+                    "El uso de herramientas ofimáticas avanzadas reduce el
+                    estrés cognitivo del investigador durante la fase final de
+                    redacción" (Gómez, 2022, p. 45).
+                </div>
+                <ol class="list-decimal pl-6 space-y-2">
+                    <li>Escriba el texto entre comillas.</li>
+                    <li>
+                        <strong
+                            >Referencias > Insertar cita > Agregar nueva fuente.</strong
+                        > Llene el formulario.
+                    </li>
+                    <li>
+                        Para agregar la página: clic en la cita insertada >
+                        flecha > <strong>Editar cita</strong> > agregue "45" en Páginas.
+                    </li>
+                </ol>
+            </div>
+            <div id="tab-tabla" class="p-6 text-slate-700 tab-ejemplo hidden">
+                <h3 class="font-display font-bold text-xl mb-4">
+                    Adaptar una Tabla al Estilo APA 7
+                </h3>
+                <p class="mb-4 text-red-600 font-bold">
+                    Error común: Dejar todas las líneas (cuadrícula) visibles.
+                </p>
+                <ol class="list-decimal pl-6 space-y-3 mb-4">
+                    <li>
+                        Seleccione toda la tabla (clic en la cruz superior
+                        izquierda).
+                    </li>
+                    <li>
+                        Pestaña contextual <strong
+                            >Diseño de tabla > Bordes > Sin borde.</strong
+                        >
+                    </li>
+                    <li>
+                        Seleccione la fila de encabezados > aplique <strong
+                            >Borde superior e inferior.</strong
+                        >
+                    </li>
+                    <li>
+                        Seleccione la última fila > aplique <strong
+                            >Borde inferior.</strong
+                        >
+                    </li>
+                </ol>
+                <div
+                    class="border border-slate-200 p-4 text-sm font-serif bg-white rounded"
+                >
+                    <p class="font-bold mb-1">Tabla 1</p>
+                    <p class="italic mb-2">Ejemplo de Formato Limpio APA</p>
+                    <table class="w-full text-left">
+                        <thead class="border-y-2 border-black">
+                            <tr>
+                                <th class="py-1">Variable</th>
+                                <th class="py-1">M</th>
+                                <th class="py-1">DE</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="py-1">Dominio de Word</td>
+                                <td>8.5</td>
+                                <td>1.2</td>
+                            </tr>
+                            <tr class="border-b-2 border-black">
+                                <td class="py-1">Dominio de APA</td>
+                                <td>6.3</td>
+                                <td>2.4</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p class="mt-2 text-xs text-slate-600">
+                        <em>Nota.</em> Esta tabla carece de bordes verticales, como
+                        exige APA 7.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </article>
+
+    <script is:inline>
+        document.addEventListener("astro:page-load", () => {
+            window.switchEjemploTab = function (targetId, btnElement) {
+                document.querySelectorAll(".tab-ejemplo").forEach((t) => {
+                    t.classList.add("hidden");
+                    t.classList.remove("block");
+                });
+                const target = document.getElementById(targetId);
+                if (target) {
+                    target.classList.remove("hidden");
+                    target.classList.add("block");
+                }
+                const buttons =
+                    btnElement.parentElement.querySelectorAll("button");
+                buttons.forEach((b) => {
+                    b.classList.remove("text-brand-600", "border-brand-600");
+                    b.classList.add("text-slate-500", "border-transparent");
+                    b.setAttribute("aria-selected", "false");
+                });
+                btnElement.classList.add("text-brand-600", "border-brand-600");
+                btnElement.classList.remove(
+                    "text-slate-500",
+                    "border-transparent",
+                );
+                btnElement.setAttribute("aria-selected", "true");
+            };
+        });
+    </script>
+</Layout>
